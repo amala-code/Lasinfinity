@@ -1647,6 +1647,254 @@
     #systems, #industries, #why, #cta { padding: 80px 20px; }
     footer { padding: 60px 20px 30px; }
   }
+
+  /* ─── CARD DUAL ACTIONS ──────────────────────── */
+  .card-actions {
+    display: flex; gap: 10px; margin-top: 16px;
+  }
+  .btn-card-primary {
+    flex: 1;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    background: var(--orange); color: #000; font-weight: 700;
+    font-size: 10px; letter-spacing: .16em; text-transform: uppercase;
+    padding: 10px 16px; text-decoration: none; cursor: pointer; border: none;
+    transition: box-shadow .3s, transform .2s;
+    clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+    font-family: 'Barlow', sans-serif;
+  }
+  .btn-card-primary:hover {
+    box-shadow: 0 0 24px rgba(255,106,0,.5); transform: translateY(-1px);
+  }
+  .btn-card-secondary {
+    flex: 1;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    background: transparent; border: 1px solid rgba(255,255,255,.2);
+    color: var(--white); font-weight: 600;
+    font-size: 10px; letter-spacing: .16em; text-transform: uppercase;
+    padding: 10px 16px; text-decoration: none; cursor: pointer;
+    transition: border-color .3s, box-shadow .3s, transform .2s;
+    clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+  }
+  .btn-card-secondary:hover {
+    border-color: var(--orange); box-shadow: 0 0 14px rgba(255,106,0,.15); transform: translateY(-1px);
+  }
+
+  /* ─── PRODUCT MODAL ──────────────────────────── */
+  .product-modal {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,.92); z-index: 10000;
+    overflow-y: auto; backdrop-filter: blur(8px);
+  }
+  .product-modal.open { display: block; }
+  .pm-inner {
+    max-width: 960px; margin: 60px auto 40px;
+    background: var(--bg2); border: 1px solid var(--border);
+    position: relative; box-shadow: 0 0 80px rgba(255,106,0,.2);
+  }
+  .pm-close {
+    position: absolute; top: 16px; right: 16px;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+    color: var(--white); font-size: 18px; cursor: none;
+    width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 2; transition: border-color .2s, background .2s;
+    clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 4px, 100% 100%, 4px 100%, 0 calc(100% - 4px));
+  }
+  .pm-close:hover { border-color: var(--orange); background: rgba(255,106,0,.1); }
+  .pm-hero {
+    padding: 56px 56px 40px; border-bottom: 1px solid var(--border);
+    position: relative; overflow: hidden;
+  }
+  .pm-hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 80% at 80% 40%, rgba(255,106,0,.08), transparent);
+    pointer-events: none;
+  }
+  .pm-hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,106,0,.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,106,0,.025) 1px, transparent 1px);
+    background-size: 40px 40px; pointer-events: none;
+  }
+  .pm-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px; letter-spacing: .28em; text-transform: uppercase;
+    color: var(--orange); margin-bottom: 12px; position: relative;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .pm-label::before {
+    content: ''; width: 6px; height: 6px;
+    background: var(--orange); border-radius: 50%;
+    box-shadow: 0 0 8px var(--orange);
+    animation: blink 1.5s ease-in-out infinite;
+  }
+  .pm-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(48px, 7vw, 80px); font-weight: 900;
+    text-transform: uppercase; line-height: .9;
+    color: var(--white); margin-bottom: 16px; position: relative;
+  }
+  .pm-name span { color: var(--orange); text-shadow: 0 0 40px rgba(255,106,0,.5); }
+  .pm-headline {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px; font-weight: 600; color: rgba(245,245,245,.75);
+    margin-bottom: 12px; letter-spacing: .02em; position: relative;
+  }
+  .pm-sub {
+    font-size: 14px; line-height: 1.7; color: rgba(245,245,245,.5);
+    max-width: 680px; margin-bottom: 32px; position: relative;
+  }
+  .pm-stats {
+    display: flex; border: 1px solid var(--border); position: relative;
+  }
+  .pm-stat {
+    flex: 1; padding: 16px 20px;
+    border-right: 1px solid var(--border); text-align: center;
+  }
+  .pm-stat:last-child { border-right: none; }
+  .pm-stat-val {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px; font-weight: 900;
+    color: var(--orange); line-height: 1;
+  }
+  .pm-stat-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 7px; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--muted); margin-top: 4px;
+  }
+  .pm-body {
+    padding: 48px 56px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+  }
+  .pm-features-title, .pm-specs-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .14em; color: var(--white);
+    margin-bottom: 16px; padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255,106,0,.2);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .pm-features-title::before, .pm-specs-title::before {
+    content: ''; width: 3px; height: 14px; background: var(--orange);
+  }
+  .pm-feature {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.04);
+  }
+  .pm-feature:last-child { border-bottom: none; }
+  .pm-feature-icon {
+    width: 30px; height: 30px; flex-shrink: 0;
+    background: rgba(255,106,0,.1); border: 1px solid rgba(255,106,0,.2);
+    display: flex; align-items: center; justify-content: center;
+    clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 4px, 100% 100%, 4px 100%, 0 calc(100% - 4px));
+  }
+  .pm-feature-icon svg { width: 13px; height: 13px; stroke: var(--orange); fill: none; stroke-width: 1.5; }
+  .pm-feature-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .06em; color: var(--white); margin-bottom: 2px;
+  }
+  .pm-feature-desc { font-size: 12px; line-height: 1.6; color: var(--muted); }
+  .pm-spec-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.04);
+  }
+  .pm-spec-row:last-child { border-bottom: none; }
+  .pm-spec-key {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--muted); flex: 1;
+  }
+  .pm-spec-val {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px; font-weight: 700; color: var(--white); text-align: right;
+  }
+  .pm-cta {
+    margin: 0 56px 56px;
+    background: rgba(255,106,0,.08); border: 1px solid rgba(255,106,0,.25);
+    padding: 28px 32px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+  .pm-cta-text h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px; font-weight: 800; text-transform: uppercase;
+    color: var(--white); margin-bottom: 4px;
+  }
+  .pm-cta-text p { font-size: 13px; color: var(--muted); }
+  .pm-cta-btns { display: flex; gap: 12px; flex-shrink: 0; }
+  @media (max-width: 900px) {
+    .pm-inner { margin: 0; }
+    .pm-hero, .pm-body { padding: 32px 24px; }
+    .pm-body { grid-template-columns: 1fr; gap: 32px; }
+    .pm-cta { margin: 0 24px 40px; flex-direction: column; align-items: flex-start; }
+    .pm-stats { flex-wrap: wrap; }
+    .pm-stat { min-width: 50%; border-bottom: 1px solid var(--border); }
+  }
+
+  /* ─── PRODUCT PRICING BLOCK ──────────────── */
+  .pm-pricing {
+    margin: 0 56px 32px;
+    background: rgba(255,106,0,.06);
+    border: 1px solid rgba(255,106,0,.3);
+    padding: 28px 32px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+  .pm-price-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 10px;
+  }
+  .pm-price-original {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px; font-weight: 700;
+    color: rgba(245,245,245,.3);
+    text-decoration: line-through; letter-spacing: .02em;
+    margin-bottom: 2px;
+  }
+  .pm-price-current {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 52px; font-weight: 900;
+    color: var(--white); letter-spacing: -.01em; line-height: 1;
+  }
+  .pm-price-current .pm-currency {
+    font-size: 26px; color: var(--orange); margin-right: 2px;
+  }
+  .pm-price-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,106,0,.15); border: 1px solid rgba(255,106,0,.35);
+    padding: 4px 12px; margin-top: 10px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--orange);
+    clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 4px, 100% 100%, 4px 100%, 0 calc(100% - 4px));
+  }
+  .pm-price-badge::before {
+    content: ''; width: 5px; height: 5px;
+    background: var(--orange); border-radius: 50%;
+    box-shadow: 0 0 6px var(--orange);
+    animation: blink 1.5s ease-in-out infinite;
+  }
+  .pm-buy-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--orange); color: #000; font-weight: 700;
+    font-size: 12px; letter-spacing: .18em; text-transform: uppercase;
+    padding: 16px 32px; text-decoration: none; cursor: pointer;
+    border: none; font-family: 'Barlow', sans-serif;
+    transition: box-shadow .3s, transform .2s;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .pm-buy-btn:hover {
+    box-shadow: 0 0 40px rgba(255,106,0,.6), 0 8px 24px rgba(255,106,0,.3);
+    transform: translateY(-2px);
+  }
+  .pm-buy-btn svg { width: 14px; height: 14px; }
+  @media (max-width: 900px) {
+    .pm-pricing { margin: 0 24px 24px; flex-direction: column; align-items: flex-start; }
+  }
 </style>
 </head>
 <body>
@@ -1678,7 +1926,7 @@
     <li><a href="#video-section">Technology</a></li>
     <li><a href="#industries">Industries</a></li>
     <li><a href="#">Materials</a></li>
-    <li><a href="#">About Us</a></li>
+    <li><a href="about.html">About Us</a></li>
     <li><a href="#">Resources</a></li>
   </ul>
 
@@ -1704,15 +1952,15 @@
 
   <div class="hero-content">
     <div class="hero-left">
-      <div class="hero-badge">Built for Industry</div>
+      <div class="hero-badge">LPBF &amp; DED Systems</div>
       <h1 class="hero-h1">
-        Industrial<br>
-        Metal <span class="accent">3D Printing.</span><br>
-        Engineered For<br>
-        The Future.
+        Industrial Additive<br>
+        Manufacturing.<br>
+        <span class="accent">Re-engineered</span><br>
+        for Accessibility.
       </h1>
       <p class="hero-sub">
-        Advanced robotic additive manufacturing systems for large-scale production, unmatched quality and limitless possibilities.
+        LPBF and DED systems engineered for serious manufacturing, research, and product development — without legacy barriers.
       </p>
       <div class="hero-btns">
         <a href="#systems" class="btn-primary">
@@ -1731,7 +1979,7 @@
     <div class="hero-right">
   
 
-      <div class="hero-metrics reveal-right">
+      <!-- <div class="hero-metrics reveal-right">
         <div class="metric-row">
           <div class="metric-icon">
             <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
@@ -1792,7 +2040,7 @@
             <div class="metric-bar"><div class="metric-fill" style="width:88%"></div></div>
           </div>
         </div>
-      </div>
+      </div> -->
 
     
     </div>
@@ -1834,95 +2082,104 @@
 
 <!-- ═══ SYSTEMS ══════════════════════════════════════════ -->
 <section id="systems">
-  <div class="section-tag reveal">Our Systems</div>
+  <div class="section-tag reveal">Our Products</div>
   <div class="section-header">
-    <h2 class="section-title reveal">Built Without<br>Limits</h2>
-    <a href="#" class="view-all reveal">View All Systems →</a>
+    <h2 class="section-title reveal">Precision Systems<br><span style="color:var(--orange)">Built to Perform</span></h2>
+    <a href="#" class="view-all reveal">View All Products →</a>
   </div>
 
   <div class="systems-grid">
 
-    <!-- Card 1 -->
+    <!-- FusionX -->
     <div class="system-card reveal stagger-1">
-      <div class="card-model">Model X1</div>
+      <div class="card-model">Laser Powder Bed Fusion</div>
       <div class="card-visual card-visual-photo">
         <div class="card-glow-orb"></div>
-        <img class="machine-img" src="p1.JPG" alt="Industrial WAAM System">
+        <img class="machine-img" src="p1.png" alt="FusionX LPBF System">
       </div>
       <div class="card-body">
-        <div class="card-name">Industrial WAAM System</div>
-        <div class="card-subtitle">Entry-level industrial additive manufacturing</div>
+        <div class="card-name">FusionX</div>
+        <div class="card-subtitle">Industrial-Grade LPBF. Precision You Can Rely On.</div>
         <div class="card-specs">
           <div class="card-spec">
             <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
-            Build Volume 1500 × 1500 × 1500 mm
+            Build Volume: 100 × 100 × 80 mm
           </div>
           <div class="card-spec">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>
-            Multi-Material: Ti, SS, Al &amp; More
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+            Laser Power: 500 W
           </div>
           <div class="card-spec">
-            <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-            High Deposition Rate: Up to 10 kg/hr
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Materials: SS, Ti, Superalloys &amp; More
           </div>
         </div>
-        <a href="#" class="card-cta">View System →</a>
+        <div class="card-actions">
+          <a href="fusionx.html" class="btn-card-primary">View Product</a>
+          <a href="#cta" class="btn-card-secondary">Contact Us</a>
+        </div>
       </div>
     </div>
 
-    <!-- Card 2 -->
+    <!-- WireX -->
     <div class="system-card reveal stagger-2">
-      <div class="card-model">Model X2</div>
+      <div class="card-model">Desktop DED System</div>
       <div class="card-visual card-visual-photo">
         <div class="card-glow-orb"></div>
-        <img class="machine-img" src="p2.jpg" alt="Advanced WAAM System">
+        <img class="machine-img" src="p2.png" alt="WireX Desktop Metal 3D Printer">
       </div>
       <div class="card-body">
-        <div class="card-name">Advanced WAAM System</div>
-        <div class="card-subtitle">Professional 6-axis robotic manufacturing</div>
+        <div class="card-name">WireX</div>
+        <div class="card-subtitle">Compact. Capable. Ready for Research.</div>
         <div class="card-specs">
           <div class="card-spec">
             <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
-            Build Volume 2000 × 1500 × 1500 mm
+            Build Volume: 150 × 150 × 170 mm
           </div>
           <div class="card-spec">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>
-            Multi-Axis Robotics 6-Axis Integrated
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+            Laser Power: 900 W (Max 2 kW)
           </div>
           <div class="card-spec">
             <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-            Real-time Monitoring AI Powered
+            Wire-Fed DED — No Powder Dust Risk
           </div>
         </div>
-        <a href="#" class="card-cta">View System →</a>
+        <div class="card-actions">
+          <a href="wirex.html" class="btn-card-primary">View Product</a>
+          <a href="#cta" class="btn-card-secondary">Contact Us</a>
+        </div>
       </div>
     </div>
 
-    <!-- Card 3 -->
+    <!-- LaseX -->
     <div class="system-card reveal stagger-3">
-      <div class="card-model">Model X3</div>
+      <div class="card-model">Industrial Fiber Laser</div>
       <div class="card-visual card-visual-photo">
         <div class="card-glow-orb"></div>
-        <img class="machine-img" src="p3.png" alt="Large Scale WAAM System">
+        <img class="machine-img" src="p33.png" alt="LaseX Fiber Laser Source">
       </div>
       <div class="card-body">
-        <div class="card-name">Large Scale WAAM System</div>
-        <div class="card-subtitle">Heavy-duty industrial scale production</div>
+        <div class="card-name">LaseX</div>
+        <div class="card-subtitle">Engineered for Precision &amp; Stability</div>
         <div class="card-specs">
           <div class="card-spec">
-            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
-            Build Volume 3000 × 2000 × 2000 mm
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+            Power: 500 W Fiber Laser
           </div>
           <div class="card-spec">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>
-            Heavy Duty Structure For Large Parts
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Wavelength: 1080 ± 10 nm
           </div>
           <div class="card-spec">
             <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-            Smart Manufacturing Industry 4.0 Ready
+            Applications: Cutting, Welding, SLS/SLM
           </div>
         </div>
-        <a href="#" class="card-cta">View System →</a>
+        <div class="card-actions">
+          <a href="lasex.html" class="btn-card-primary">View Product</a>
+          <a href="#cta" class="btn-card-secondary">Contact Us</a>
+        </div>
       </div>
     </div>
 
@@ -2585,6 +2842,254 @@
   </div>
 </div>
 
+<!-- ═══ PRODUCT MODALS ════════════════════════════════════ -->
+
+<!-- FusionX Modal -->
+<div class="product-modal" id="modal-fusionx">
+  <div class="pm-inner">
+    <button class="pm-close" onclick="closeProductModal('fusionx')">✕</button>
+    <div class="pm-hero">
+      <div class="pm-hero-grid"></div>
+      <div class="pm-label">Laser Powder Bed Fusion</div>
+      <div class="pm-name">Fusion<span>X</span></div>
+      <div class="pm-headline">Industrial-Grade LPBF. Precision You Can Rely On.</div>
+      <p class="pm-sub">FusionX delivers industrial-grade metal 3D printing with precision, reliability, and an intuitive experience — empowering labs, engineers, and manufacturers to bring complex ideas to life.</p>
+      <div class="pm-stats">
+        <div class="pm-stat"><div class="pm-stat-val">500W</div><div class="pm-stat-label">Laser Power</div></div>
+        <div class="pm-stat"><div class="pm-stat-val">100×100×80</div><div class="pm-stat-label">Build Volume mm</div></div>
+        <div class="pm-stat"><div class="pm-stat-val">50–200µm</div><div class="pm-stat-label">Beam Size</div></div>
+        <div class="pm-stat"><div class="pm-stat-val">≥30K hrs</div><div class="pm-stat-label">Filter Lifetime</div></div>
+      </div>
+    </div>
+    <div class="pm-body">
+      <div>
+        <div class="pm-features-title">Core Features</div>
+        <div class="pm-feature">
+          <div class="pm-feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></div>
+          <div class="pm-feature-text"><div class="pm-feature-name">Advanced Laser System</div><div class="pm-feature-desc">500W fiber laser, 50–200 µm adjustable beam for micro-precision sintering.</div></div>
+        </div>
+        <div class="pm-feature">
+          <div class="pm-feature-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div class="pm-feature-text"><div class="pm-feature-name">Controlled Build Environment</div><div class="pm-feature-desc">Inert gas chamber with N₂/Ar protection for oxidation-free builds.</div></div>
+        </div>
+        <div class="pm-feature">
+          <div class="pm-feature-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          <div class="pm-feature-text"><div class="pm-feature-name">Smart Process Monitoring</div><div class="pm-feature-desc">Real-time layer-by-layer oversight with integrated sensors.</div></div>
+        </div>
+        <div class="pm-feature">
+          <div class="pm-feature-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          <div class="pm-feature-text"><div class="pm-feature-name">Permanent Filtration</div><div class="pm-feature-desc">≥30,000 hrs filter lifetime — zero maintenance, zero downtime.</div></div>
+        </div>
+        <div class="pm-feature">
+          <div class="pm-feature-icon"><svg viewBox="0 0 24 24"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2z"/></svg></div>
+          <div class="pm-feature-text"><div class="pm-feature-name">Soft Blade Recoater</div><div class="pm-feature-desc">Upper-feed precision recoating for consistent powder layer quality.</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="pm-specs-title">Technical Specifications</div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Dimensions</span><span class="pm-spec-val">600 × 650 × 860 mm</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Weight</span><span class="pm-spec-val">120 kg</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Build Volume</span><span class="pm-spec-val">100 × 100 × 80 mm</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Laser Power</span><span class="pm-spec-val">500 W</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Beam Size</span><span class="pm-spec-val">50 – 200 µm</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Recoating</span><span class="pm-spec-val">Soft Blade</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Filter Life</span><span class="pm-spec-val">≥30,000 hrs</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Materials</span><span class="pm-spec-val">SS, Ti, Superalloys, HEA</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Protective Gas</span><span class="pm-spec-val">N₂ / Ar</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Power Output</span><span class="pm-spec-val">1.5 kW</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Software</span><span class="pm-spec-val">Lasefinity Layer Slicing</span></div>
+      </div>
+    </div>
+    <div class="pm-pricing">
+      <div class="pm-price-left">
+        <div class="pm-price-label">System Price</div>
+        <div class="pm-price-original">£24,999</div>
+        <div class="pm-price-current"><span class="pm-currency">£</span>19,999</div>
+        <div class="pm-price-badge">Early Bird Offer</div>
+      </div>
+      <a href="#cta" class="pm-buy-btn" onclick="closeProductModal('fusionx')">
+        Order Now
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="pm-cta">
+      <div class="pm-cta-text">
+        <h4>Interested in FusionX?</h4>
+        <p>Contact our team for a demo, site visit, or technical consultation.</p>
+      </div>
+      <div class="pm-cta-btns">
+        <a href="mailto:sales@lasefinity.com" class="btn-primary" style="cursor:pointer">Contact Sales <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WireX Modal -->
+<div class="product-modal" id="modal-wirex">
+  <div class="pm-inner">
+    <button class="pm-close" onclick="closeProductModal('wirex')">✕</button>
+    <div class="pm-hero">
+      <div class="pm-hero-grid"></div>
+      <div class="pm-label">Desktop DED Metal 3D Printer</div>
+      <div class="pm-name">Wire<span>X</span></div>
+      <div class="pm-headline">Compact. Capable. Ready for Research.</div>
+      <p class="pm-sub">Wire X is a compact desktop metal 3D printer engineered around Directed Energy Deposition (DED) technology. Purpose-built for university research, technical education, and vocational training — integrating VEAM multi-laser wire-fed deposition in a highly integrated 5-in-1 platform.</p>
+      <div class="pm-stats">
+        <div class="pm-stat"><div class="pm-stat-val">900W</div><div class="pm-stat-label">Laser Power</div></div>
+        <div class="pm-stat"><div class="pm-stat-val">150×150×170</div><div class="pm-stat-label">Build Volume mm</div></div>
+        <div class="pm-stat"><div class="pm-stat-val">0.4–0.8mm</div><div class="pm-stat-label">Wire Diameter</div></div>
+        <div class="pm-stat"><div class="pm-stat-val">2 kW</div><div class="pm-stat-label">Max Power</div></div>
+      </div>
+    </div>
+    <div class="pm-body">
+      <div>
+        <div class="pm-features-title">Key Features</div>
+        <div class="pm-feature">
+          <div class="pm-feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+          <div class="pm-feature-text"><div class="pm-feature-name">Desktop-Sized Compact Design</div><div class="pm-feature-desc">Fits research labs, classrooms, and workspaces with ease.</div></div>
+        </div>
+        <div class="pm-feature">
+          <div class="pm-feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div class="pm-feature-text"><div class="pm-feature-name">Ready Within One Day</div><div class="pm-feature-desc">All-In-One Teaching &amp; Research Assistant platform — fully operational in a day.</div></div>
+        </div>
+        <div class="pm-feature">
+          <div class="pm-feature-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div class="pm-feature-text"><div class="pm-feature-name">Safer Wire-Fed Printing</div><div class="pm-feature-desc">No dust explosion risk — cleaner, safer operation than powder-based systems.</div></div>
+        </div>
+        <div class="pm-feature">
+          <div class="pm-feature-icon"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+          <div class="pm-feature-text"><div class="pm-feature-name">All-in-One Research Platform</div><div class="pm-feature-desc">Teaching, prototyping &amp; applied metal AM research in one integrated system.</div></div>
+        </div>
+        <div class="pm-feature">
+          <div class="pm-feature-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          <div class="pm-feature-text"><div class="pm-feature-name">Melt Pool Monitoring</div><div class="pm-feature-desc">Back-reflection melt pool camera for real-time process control.</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="pm-specs-title">Technical Specifications</div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Machine Dimensions</span><span class="pm-spec-val">550 × 520 × 820 mm</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Build Volume</span><span class="pm-spec-val">150 × 150 × 170 mm</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Axes</span><span class="pm-spec-val">3 + 1 wire feed (4 sync)</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Wire Diameter</span><span class="pm-spec-val">0.4 – 0.8 mm</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Machine Weight</span><span class="pm-spec-val">100 kg</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Data Interfaces</span><span class="pm-spec-val">USB, Ethernet, RS485</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">File Formats</span><span class="pm-spec-val">STL, STEP, IGS, CATIA</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Input Voltage</span><span class="pm-spec-val">220V AC 50Hz</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Max Power</span><span class="pm-spec-val">2 kW</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Operating System</span><span class="pm-spec-val">Windows</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Control Software</span><span class="pm-spec-val">AM Twin Laser Platform</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Materials</span><span class="pm-spec-val">Carbon Steel, SS, Ti &amp; More</span></div>
+      </div>
+    </div>
+    <div class="pm-pricing">
+      <div class="pm-price-left">
+        <div class="pm-price-label">System Price</div>
+        <div class="pm-price-original">£24,999</div>
+        <div class="pm-price-current"><span class="pm-currency">£</span>19,999</div>
+        <div class="pm-price-badge">Early Bird Offer</div>
+      </div>
+      <a href="#cta" class="pm-buy-btn" onclick="closeProductModal('wirex')">
+        Order Now
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="pm-cta">
+      <div class="pm-cta-text">
+        <h4>Pre-book WireX</h4>
+        <p>Secure your early bird price — limited slots available.</p>
+      </div>
+      <div class="pm-cta-btns">
+        <a href="mailto:sales@lasefinity.com" class="btn-primary" style="cursor:pointer">Contact Sales <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LaseX Modal -->
+<div class="product-modal" id="modal-lasex">
+  <div class="pm-inner">
+    <button class="pm-close" onclick="closeProductModal('lasex')">✕</button>
+    <div class="pm-hero">
+      <div class="pm-hero-grid"></div>
+      <div class="pm-label">Industrial Fiber Laser Source</div>
+      <div class="pm-name">Lase<span>X</span></div>
+      <div class="pm-headline">Engineered for Precision &amp; Stability</div>
+      <p class="pm-sub">LASE-X1 is a high-performance 500W fiber laser source engineered for precision, reliability, and versatility. Designed for industrial applications, it delivers excellent beam quality, high efficiency, and stable operation to maximise productivity and performance.</p>
+      <div class="pm-stats">
+        <div class="pm-stat"><div class="pm-stat-val">500W</div><div class="pm-stat-label">Output Power</div></div>
+        <div class="pm-stat"><div class="pm-stat-val">1080nm</div><div class="pm-stat-label">Wavelength</div></div>
+        <div class="pm-stat"><div class="pm-stat-val">&lt;±1.5%</div><div class="pm-stat-label">Power Stability</div></div>
+        <div class="pm-stat"><div class="pm-stat-val">5 kHz</div><div class="pm-stat-label">Max Modulation</div></div>
+      </div>
+    </div>
+    <div class="pm-body">
+      <div>
+        <div class="pm-features-title">Key Features</div>
+        <div class="pm-feature">
+          <div class="pm-feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></div>
+          <div class="pm-feature-text"><div class="pm-feature-name">Precision Beam Quality</div><div class="pm-feature-desc">High-quality beam delivery for precise and consistent results across all applications.</div></div>
+        </div>
+        <div class="pm-feature">
+          <div class="pm-feature-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          <div class="pm-feature-text"><div class="pm-feature-name">Reliable Performance</div><div class="pm-feature-desc">Excellent stability for long-cycle industrial operation without interruption.</div></div>
+        </div>
+        <div class="pm-feature">
+          <div class="pm-feature-icon"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+          <div class="pm-feature-text"><div class="pm-feature-name">Cost-Efficient Operation</div><div class="pm-feature-desc">High electro-optical efficiency with low maintenance design for reduced total cost.</div></div>
+        </div>
+        <div class="pm-feature">
+          <div class="pm-feature-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          <div class="pm-feature-text"><div class="pm-feature-name">OEM Integration Ready</div><div class="pm-feature-desc">RS232/AD control interface for seamless integration into custom systems.</div></div>
+        </div>
+        <div class="pm-features-title" style="margin-top:20px">Applications</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <span style="font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);padding:4px 10px;border:1px solid rgba(255,106,0,.3)">Accurate Cutting</span>
+          <span style="font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);padding:4px 10px;border:1px solid rgba(255,106,0,.3)">Precision Welding</span>
+          <span style="font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);padding:4px 10px;border:1px solid rgba(255,106,0,.3)">3D Printing (SLS/SLM)</span>
+          <span style="font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);padding:4px 10px;border:1px solid rgba(255,106,0,.3)">Sheet Metal Processing</span>
+        </div>
+      </div>
+      <div>
+        <div class="pm-specs-title">Technical Specifications</div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Power</span><span class="pm-spec-val">500 W</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Wavelength</span><span class="pm-spec-val">1080 ± 10 nm</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Fiber Core Diameter</span><span class="pm-spec-val">14, 20, 25 or 50 µm</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Output Cable</span><span class="pm-spec-val">12 m (QBH connector)</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Operation Mode</span><span class="pm-spec-val">CW or Modulation</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Power Stability</span><span class="pm-spec-val">&lt; ±1.5% (2h, 25°C)</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Power Adjustment</span><span class="pm-spec-val">10% – 100%</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Max Modulation</span><span class="pm-spec-val">5 kHz</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Power Supply</span><span class="pm-spec-val">220V AC, 50/60 Hz</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Power Consumption</span><span class="pm-spec-val">1.5 kW</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Control Interface</span><span class="pm-spec-val">RS232 / AD</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Dimensions (H×W×D)</span><span class="pm-spec-val">80 × 402 × 296 mm</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Weight</span><span class="pm-spec-val">~14.5 kg</span></div>
+      </div>
+    </div>
+    <div class="pm-pricing">
+      <div class="pm-price-left">
+        <div class="pm-price-label">System Price</div>
+        <div class="pm-price-original">£24,999</div>
+        <div class="pm-price-current"><span class="pm-currency">£</span>19,999</div>
+        <div class="pm-price-badge">Early Bird Offer</div>
+      </div>
+      <a href="#cta" class="pm-buy-btn" onclick="closeProductModal('lasex')">
+        Order Now
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="pm-cta">
+      <div class="pm-cta-text">
+        <h4>Ready for Industrial Integration?</h4>
+        <p>Contact Lasefinity for OEM support, pricing, and technical consultation.</p>
+      </div>
+      <div class="pm-cta-btns">
+        <a href="mailto:sales@lasefinity.com" class="btn-primary" style="cursor:pointer">Contact Sales <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+</div>
+
 
 
 <!-- ═══════════════════════════════════ SCRIPTS ══════════════ -->
@@ -2820,17 +3325,35 @@ function toggleFaq(el) {
 })();
 
 
-function animate(){
-
-    requestAnimationFrame(animate);
-
-    if(model){
-      model.rotation.y += 0.01;
-    }
-
-    renderer.render(scene,camera);
-
+/* ─── PRODUCT MODALS ────────────────────── */
+function openProductModal(id) {
+  document.getElementById('modal-' + id).classList.add('open');
+  document.body.style.overflow = 'hidden';
 }
+function closeProductModal(id) {
+  document.getElementById('modal-' + id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.querySelectorAll('.product-modal').forEach(m => {
+  m.addEventListener('click', e => {
+    if (e.target === m) {
+      m.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  });
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.product-modal.open').forEach(m => {
+      m.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+    const videoModal = document.getElementById('video-modal');
+    if (videoModal && videoModal.classList.contains('open')) {
+      videoModal.classList.remove('open');
+    }
+  }
+});
 </script>
 </body>
 </html>

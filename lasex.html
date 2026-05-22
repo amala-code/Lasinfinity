@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LaseX — Industrial Fiber Laser Source | Lasefinity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;800;900&family=Barlow:wght@300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #050505;
+    --bg2: #0a0a0a;
+    --bg3: #0f0f0f;
+    --orange: #FF6A00;
+    --orange2: #FF8C32;
+    --orange-dim: rgba(255,106,0,0.15);
+    --orange-glow: rgba(255,106,0,0.4);
+    --white: #F5F5F5;
+    --muted: #888;
+    --border: rgba(255,106,0,0.18);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--white); font-family: 'Barlow', sans-serif; overflow-x: hidden; cursor: none; }
+  #cursor { width: 12px; height: 12px; background: var(--orange); border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: transform .1s, width .2s, height .2s; }
+  #cursor-ring { width: 36px; height: 36px; border: 1px solid rgba(255,106,0,0.6); border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); transition: transform .15s ease, width .25s, height .25s; }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 2px; }
+
+  /* LOADER */
+  #loader { position: fixed; inset: 0; background: #000; z-index: 99999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; transition: opacity .8s ease, visibility .8s; }
+  #loader.hidden { opacity: 0; visibility: hidden; }
+  .loader-logo { height: 10rem; width: 40%; object-fit: contain; animation: loaderGlow 3s ease-in-out infinite; }
+  @keyframes loaderGlow { 0%,100% { filter: drop-shadow(0 0 10px rgba(255,106,0,.35)); } 50% { filter: drop-shadow(0 0 28px rgba(255,106,0,.7)); } }
+  .loader-bar-wrap { width: clamp(200px, 40vw, 360px); height: 2px; background: rgba(255,255,255,0.07); border-radius: 2px; overflow: hidden; }
+  .loader-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--orange), var(--orange2)); border-radius: 2px; box-shadow: 0 0 12px var(--orange-glow); }
+  .loader-pct { font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: .2em; color: var(--orange); }
+  .loader-tag { font-family: 'Share Tech Mono', monospace; font-size: 9px; letter-spacing: .3em; text-transform: uppercase; color: rgba(255,106,0,0.5); }
+
+  /* NAVBAR */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 20px 60px; display: flex; align-items: center; gap: 48px; transition: background .3s, padding .3s; }
+  nav.scrolled { background: rgba(5,5,5,.94); backdrop-filter: blur(20px); padding: 14px 60px; border-bottom: 1px solid var(--border); }
+  .nav-logo { display: flex; align-items: center; text-decoration: none; margin-right: auto; }
+  .nav-logo-img { height: 32px; object-fit: contain; }
+  .nav-links { display: flex; list-style: none; gap: 32px; margin-right: auto; }
+  .nav-links a { color: rgba(245,245,245,0.7); text-decoration: none; font-size: 13px; letter-spacing: .06em; font-weight: 500; transition: color .2s; }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta { background: var(--orange); color: #000; font-weight: 700; font-size: 11px; letter-spacing: .15em; text-transform: uppercase; padding: 10px 24px; text-decoration: none; cursor: pointer; clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px)); transition: box-shadow .3s; }
+  .nav-cta:hover { box-shadow: 0 0 28px rgba(255,106,0,.5); }
+
+  /* SCROLL REVEAL */
+  .reveal { opacity: 0; transform: translateY(32px); transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1); }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1); }
+  .reveal-left.visible { opacity: 1; transform: none; }
+  .stagger-1 { transition-delay: .1s; } .stagger-2 { transition-delay: .2s; }
+  .stagger-3 { transition-delay: .3s; } .stagger-4 { transition-delay: .4s; }
+  .stagger-5 { transition-delay: .5s; } .stagger-6 { transition-delay: .6s; }
+  .section-tag { display: inline-flex; align-items: center; gap: 10px; font-family: 'Share Tech Mono', monospace; font-size: 9px; letter-spacing: .3em; text-transform: uppercase; color: var(--orange); margin-bottom: 16px; }
+  .section-tag::before { content: ''; width: 24px; height: 1px; background: var(--orange); }
+
+  /* ─── HERO — Centered dramatic layout ─────── */
+  #hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    background: var(--bg);
+    padding: 120px 80px 80px;
+  }
+  .hero-ambient {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 900px; height: 900px;
+    background: radial-gradient(circle, rgba(255,106,0,.08) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,106,0,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,106,0,.025) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .hero-inner {
+    position: relative; z-index: 2;
+    display: grid; grid-template-columns: 1fr auto 1fr;
+    gap: 60px; align-items: center;
+    max-width: 1300px; width: 100%;
+  }
+  .hero-left {
+    display: flex; flex-direction: column;
+  }
+  .hero-category {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px; letter-spacing: .3em; text-transform: uppercase;
+    color: var(--orange); margin-bottom: 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-category::before { content: ''; width: 32px; height: 1px; background: var(--orange); }
+  .hero-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(60px, 7vw, 100px); font-weight: 900;
+    letter-spacing: -.03em; line-height: .9;
+    margin-bottom: 24px;
+  }
+  .hero-title .x { color: var(--orange); }
+  .hero-subtitle {
+    font-size: 15px; line-height: 1.7; color: rgba(245,245,245,.55);
+    max-width: 380px; margin-bottom: 36px;
+  }
+  .btn-primary { display: inline-flex; align-items: center; gap: 10px; background: var(--orange); color: #000; font-weight: 700; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; padding: 14px 28px; text-decoration: none; cursor: pointer; clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px)); transition: box-shadow .3s, transform .2s; }
+  .btn-primary:hover { box-shadow: 0 0 40px rgba(255,106,0,.5); transform: translateY(-2px); }
+  .btn-secondary { display: inline-flex; align-items: center; gap: 10px; color: var(--white); font-weight: 600; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; padding: 14px 28px; text-decoration: none; cursor: pointer; border: 1px solid var(--border); clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px)); transition: border-color .3s, background .3s; }
+  .btn-secondary:hover { border-color: var(--orange); background: rgba(255,106,0,.06); }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero-img-col {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-img-frame {
+    position: relative; width: 380px;
+    clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 24px 100%, 0 calc(100% - 24px));
+    overflow: hidden;
+  }
+  .hero-img-frame img {
+    width: 100%; aspect-ratio: 3/4; object-fit: cover;
+    display: block; filter: saturate(0.75) brightness(0.8);
+  }
+  .hero-img-frame::before {
+    content: '';
+    position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(135deg, rgba(255,106,0,.15) 0%, transparent 50%, rgba(255,106,0,.06) 100%);
+  }
+  .hero-img-glow {
+    position: absolute; inset: -20px;
+    background: radial-gradient(ellipse at center, rgba(255,106,0,.15) 0%, transparent 65%);
+    z-index: -1;
+    animation: pulse 3s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: .6; } 50% { opacity: 1; } }
+  .hero-scan-line {
+    position: absolute; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,106,0,.5), transparent);
+    animation: scanLine 3s linear infinite; z-index: 2; pointer-events: none;
+  }
+  @keyframes scanLine { 0% { top: 0; } 100% { top: 100%; } }
+  .hero-corner-tl {
+    position: absolute; top: 0; left: 0;
+    width: 20px; height: 20px;
+    border-top: 2px solid var(--orange); border-left: 2px solid var(--orange);
+  }
+  .hero-corner-br {
+    position: absolute; bottom: 0; right: 0;
+    width: 20px; height: 20px;
+    border-bottom: 2px solid var(--orange); border-right: 2px solid var(--orange);
+  }
+  .hero-right {
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .stat-block {
+    background: rgba(255,255,255,.025); border: 1px solid var(--border);
+    padding: 24px 28px;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+    transition: background .3s, border-color .3s;
+  }
+  .stat-block:hover { background: rgba(255,106,0,.06); border-color: var(--orange); }
+  .stat-block .val { font-family: 'Barlow Condensed', sans-serif; font-size: 32px; font-weight: 900; line-height: 1; color: var(--white); letter-spacing: -.02em; }
+  .stat-block .val .accent { color: var(--orange); }
+  .stat-block .lbl { font-family: 'Share Tech Mono', monospace; font-size: 8px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
+  .price-highlight {
+    background: rgba(255,106,0,.08); border: 1px solid rgba(255,106,0,.35);
+    padding: 24px 28px;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+    margin-top: 4px;
+  }
+  .price-highlight .was { font-size: 16px; color: rgba(245,245,245,.3); text-decoration: line-through; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; margin-bottom: 4px; }
+  .price-highlight .now { font-family: 'Barlow Condensed', sans-serif; font-size: 44px; font-weight: 900; line-height: 1; color: var(--white); letter-spacing: -.02em; }
+  .price-highlight .now .sym { font-size: 22px; color: var(--orange); }
+  .price-highlight .badge { display: inline-flex; align-items: center; gap: 6px; font-family: 'Share Tech Mono', monospace; font-size: 8px; letter-spacing: .18em; text-transform: uppercase; color: var(--orange); margin-top: 8px; }
+  .price-highlight .badge::before { content: ''; width: 5px; height: 5px; background: var(--orange); border-radius: 50%; box-shadow: 0 0 6px var(--orange); animation: blink 1.5s ease-in-out infinite; }
+
+  /* ─── OVERVIEW ─────────────────────────────── */
+  #overview {
+    padding: 120px 80px;
+    background: var(--bg2);
+  }
+  .overview-inner { max-width: 1200px; margin: 0 auto; }
+  .overview-cols { display: grid; grid-template-columns: 2fr 1fr; gap: 80px; align-items: start; }
+  .ov-title { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(40px, 5vw, 64px); font-weight: 900; letter-spacing: -.02em; line-height: 1.02; margin-bottom: 32px; }
+  .ov-body { font-size: 15px; line-height: 1.8; color: rgba(245,245,245,.6); margin-bottom: 20px; }
+  .ov-aside { display: flex; flex-direction: column; gap: 20px; }
+  .ov-data-card { background: rgba(255,255,255,.02); border: 1px solid var(--border); padding: 24px; clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px)); }
+  .ov-data-card .lbl { font-family: 'Share Tech Mono', monospace; font-size: 8px; letter-spacing: .2em; text-transform: uppercase; color: var(--orange); margin-bottom: 8px; }
+  .ov-data-card .val { font-family: 'Barlow Condensed', sans-serif; font-size: 24px; font-weight: 900; color: var(--white); }
+  .ov-data-card .desc { font-size: 12px; color: rgba(245,245,245,.45); margin-top: 4px; line-height: 1.5; }
+
+  /* ─── FEATURES GRID ────────────────────────── */
+  #features {
+    padding: 120px 80px;
+    background: var(--bg);
+    position: relative; overflow: hidden;
+  }
+  #features::before {
+    content: 'LASE'; position: absolute; right: -40px; bottom: -80px;
+    font-family: 'Barlow Condensed', sans-serif; font-size: 300px; font-weight: 900;
+    color: transparent; -webkit-text-stroke: 1px rgba(255,106,0,.04);
+    pointer-events: none; user-select: none;
+  }
+  .features-inner { max-width: 1200px; margin: 0 auto; }
+  .feat-title { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(36px, 4vw, 52px); font-weight: 900; letter-spacing: -.02em; margin-bottom: 56px; }
+  .feat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .feat-card {
+    background: var(--bg2); border: 1px solid var(--border);
+    padding: 40px 36px;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    transition: border-color .3s, background .3s, transform .3s;
+    display: grid; grid-template-columns: 48px 1fr; gap: 24px; align-items: start;
+  }
+  .feat-card:hover { border-color: var(--orange); background: rgba(255,106,0,.04); transform: translateY(-3px); }
+  .feat-icon-wrap { width: 48px; height: 48px; background: rgba(255,106,0,.1); border: 1px solid rgba(255,106,0,.2); display: flex; align-items: center; justify-content: center; clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px)); }
+  .feat-icon { width: 22px; height: 22px; stroke: var(--orange); fill: none; stroke-width: 1.5; }
+  .feat-text .feat-name { font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 700; margin-bottom: 10px; }
+  .feat-text .feat-desc { font-size: 13px; line-height: 1.7; color: rgba(245,245,245,.5); }
+
+  /* ─── APPLICATIONS ─────────────────────────── */
+  #applications {
+    padding: 0; background: var(--bg3);
+  }
+  .apps-wrap {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--border);
+  }
+  .app-cell {
+    padding: 56px 40px; border-right: 1px solid var(--border);
+    position: relative; transition: background .3s;
+  }
+  .app-cell:last-child { border-right: none; }
+  .app-cell:hover { background: rgba(255,106,0,.04); }
+  .app-cell::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--orange), transparent); opacity: 0; transition: opacity .3s; }
+  .app-cell:hover::before { opacity: 1; }
+  .app-cell .app-icon { width: 36px; height: 36px; margin-bottom: 20px; stroke: var(--orange); fill: none; stroke-width: 1.5; }
+  .app-cell .app-name { font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 700; margin-bottom: 10px; }
+  .app-cell .app-desc { font-size: 12px; line-height: 1.65; color: rgba(245,245,245,.5); }
+  .apps-header { padding: 80px 80px 0; background: var(--bg3); }
+
+  /* ─── SPECS ─────────────────────────────────── */
+  #specs {
+    padding: 120px 80px;
+    background: var(--bg2);
+  }
+  .specs-inner { max-width: 1200px; margin: 0 auto; }
+  .specs-title { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(36px, 4vw, 52px); font-weight: 900; letter-spacing: -.02em; line-height: 1.05; margin-bottom: 48px; }
+  .specs-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  .spec-row { display: flex; justify-content: space-between; align-items: center; padding: 18px 28px; background: rgba(255,255,255,.02); border-bottom: 1px solid rgba(255,255,255,.04); transition: background .2s; }
+  .spec-row:hover { background: rgba(255,106,0,.04); }
+  .spec-key { font-family: 'Share Tech Mono', monospace; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .spec-val { font-size: 14px; font-weight: 600; color: var(--white); text-align: right; }
+
+  /* ─── INTEGRATION ────────────────────────────── */
+  #integration {
+    padding: 120px 80px;
+    background: var(--bg);
+  }
+  .int-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .int-title { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(36px, 4vw, 52px); font-weight: 900; letter-spacing: -.02em; line-height: 1.05; margin-bottom: 24px; }
+  .int-body { font-size: 15px; line-height: 1.8; color: rgba(245,245,245,.6); margin-bottom: 20px; }
+  .int-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+  .int-chip { font-family: 'Share Tech Mono', monospace; font-size: 9px; letter-spacing: .16em; text-transform: uppercase; color: var(--orange); padding: 7px 16px; background: rgba(255,106,0,.07); border: 1px solid rgba(255,106,0,.22); clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 4px, 100% 100%, 4px 100%, 0 calc(100% - 4px)); transition: background .2s; }
+  .int-chip:hover { background: rgba(255,106,0,.15); }
+  .int-visual { position: relative; }
+  .int-img-frame { clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px)); overflow: hidden; }
+  .int-img-frame img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; filter: saturate(0.7) brightness(0.75); transition: transform .8s; }
+  .int-img-frame:hover img { transform: scale(1.04); }
+  .int-img-frame::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,106,0,.12) 0%, transparent 50%); }
+
+  /* ─── PRICING ────────────────────────────────── */
+  #pricing {
+    padding: 120px 80px;
+    background: var(--bg3);
+  }
+  .pricing-inner { max-width: 1000px; margin: 0 auto; }
+  .pricing-card {
+    background: rgba(255,106,0,.04); border: 1px solid rgba(255,106,0,.25);
+    padding: 64px;
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+    position: relative; overflow: hidden;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+  }
+  .pricing-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--orange), transparent); }
+  .pricing-label { font-family: 'Share Tech Mono', monospace; font-size: 9px; letter-spacing: .28em; text-transform: uppercase; color: var(--orange); margin-bottom: 20px; }
+  .price-was { font-family: 'Barlow Condensed', sans-serif; font-size: 28px; font-weight: 700; color: rgba(245,245,245,.3); text-decoration: line-through; margin-bottom: 8px; }
+  .price-now { font-family: 'Barlow Condensed', sans-serif; font-size: 80px; font-weight: 900; line-height: .95; letter-spacing: -.03em; color: var(--white); }
+  .price-now .currency { font-size: 40px; color: var(--orange); margin-right: 4px; }
+  .price-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,106,0,.15); border: 1px solid rgba(255,106,0,.35); padding: 6px 16px; margin-top: 16px; font-family: 'Share Tech Mono', monospace; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: var(--orange); clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 4px, 100% 100%, 4px 100%, 0 calc(100% - 4px)); }
+  .price-badge::before { content: ''; width: 5px; height: 5px; background: var(--orange); border-radius: 50%; box-shadow: 0 0 6px var(--orange); animation: blink 1.5s ease-in-out infinite; }
+  .pricing-right { display: flex; flex-direction: column; gap: 20px; }
+  .pricing-right p { font-size: 15px; line-height: 1.7; color: rgba(245,245,245,.6); }
+  .pricing-right ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .pricing-right li { display: flex; align-items: center; gap: 12px; font-size: 14px; color: rgba(245,245,245,.8); }
+  .pricing-right li::before { content: ''; width: 16px; height: 1px; flex-shrink: 0; background: var(--orange); }
+  .order-btn { display: inline-flex; align-items: center; gap: 12px; background: var(--orange); color: #000; font-weight: 700; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; padding: 18px 36px; text-decoration: none; cursor: pointer; border: none; font-family: 'Barlow', sans-serif; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px)); transition: box-shadow .3s, transform .2s; margin-top: 8px; }
+  .order-btn:hover { box-shadow: 0 0 48px rgba(255,106,0,.6); transform: translateY(-3px); }
+
+  /* ─── CTA ────────────────────────────────────── */
+  #cta { padding: 160px 80px; background: var(--bg); position: relative; overflow: hidden; text-align: center; }
+  #cta::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 600px; height: 600px; background: radial-gradient(circle, rgba(255,106,0,.1) 0%, transparent 70%); pointer-events: none; }
+  .cta-label { font-family: 'Share Tech Mono', monospace; font-size: 9px; letter-spacing: .3em; text-transform: uppercase; color: var(--orange); display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 20px; }
+  .cta-label::before, .cta-label::after { content: ''; width: 40px; height: 1px; background: var(--orange); }
+  .cta-title { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(48px, 6vw, 80px); font-weight: 900; letter-spacing: -.02em; line-height: 1; margin-bottom: 20px; }
+  .cta-sub { font-size: 16px; color: rgba(245,245,245,.55); margin-bottom: 48px; max-width: 480px; margin-left: auto; margin-right: auto; }
+  .cta-btns { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+
+  /* ─── FOOTER ─────────────────────────────────── */
+  footer { background: var(--bg2); border-top: 1px solid var(--border); padding: 60px 80px 40px; }
+  .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; flex-wrap: wrap; }
+  .footer-brand p { font-size: 13px; color: var(--muted); max-width: 240px; margin-top: 16px; line-height: 1.7; }
+  .footer-logo-img { height: 28px; }
+  .footer-copy { font-family: 'Share Tech Mono', monospace; font-size: 10px; letter-spacing: .14em; color: rgba(255,255,255,.25); text-align: center; padding-top: 40px; margin-top: 40px; border-top: 1px solid rgba(255,255,255,.06); max-width: 1200px; margin-left: auto; margin-right: auto; }
+  .footer-links-inline { display: flex; gap: 32px; }
+  .footer-links-inline a { font-size: 13px; color: rgba(245,245,245,.5); text-decoration: none; transition: color .2s; }
+  .footer-links-inline a:hover { color: var(--orange); }
+
+  /* RESPONSIVE */
+  @media (max-width: 1100px) {
+    .hero-inner { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .hero-img-col { display: none; }
+    .overview-cols { grid-template-columns: 1fr; gap: 40px; }
+    .feat-grid { grid-template-columns: 1fr; }
+    .apps-wrap { grid-template-columns: 1fr 1fr; }
+    .int-inner { grid-template-columns: 1fr; gap: 48px; }
+    .pricing-card { grid-template-columns: 1fr; gap: 40px; padding: 40px; }
+    nav { padding: 16px 24px; } nav.scrolled { padding: 12px 24px; }
+    #overview, #features, #specs, #integration, #pricing, #cta { padding-left: 32px; padding-right: 32px; }
+    .apps-header { padding: 60px 32px 0; }
+    footer { padding-left: 32px; padding-right: 32px; }
+    .apps-wrap { border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
+  }
+  @media (max-width: 700px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-right { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+    .stat-block { flex: 1 1 120px; }
+    .apps-wrap { grid-template-columns: 1fr; }
+    .specs-layout { grid-template-columns: 1fr; }
+    #hero { padding: 100px 24px 60px; }
+  }
+</style>
+</head>
+<body>
+
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">
+    <img src="logo.png" alt="Lasefinity" class="nav-logo-img">
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html#systems">Systems</a></li>
+    <li><a href="index.html#video-section">Technology</a></li>
+    <li><a href="index.html#industries">Industries</a></li>
+    <li><a href="#">Materials</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="#">Resources</a></li>
+  </ul>
+  <a href="#cta" class="nav-cta">Book a Demo →</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-ambient"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <!-- Left: Text -->
+    <div class="hero-left">
+      <div class="hero-category">Industrial Fiber Laser Source</div>
+      <h1 class="hero-title">Lase<span class="x">X</span></h1>
+      <p class="hero-subtitle">500W industrial fiber laser engineered for precision, reliability, and versatility across cutting, welding, SLS/SLM, and OEM integration applications.</p>
+      <div class="hero-btns">
+        <a href="#pricing" class="btn-primary">
+          Order Now — £19,999
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="index.html#systems" class="btn-secondary">← All Products</a>
+      </div>
+    </div>
+
+    <!-- Center: Product Image -->
+    <div class="hero-img-col">
+      <div class="hero-img-glow"></div>
+      <div class="hero-img-frame">
+        <img src="p33.png" alt="LaseX Fiber Laser Source">
+        <div class="hero-scan-line"></div>
+        <div class="hero-corner-tl"></div>
+        <div class="hero-corner-br"></div>
+      </div>
+    </div>
+
+    <!-- Right: Stat Blocks -->
+    <div class="hero-right">
+      <div class="stat-block">
+        <div class="val">500<span class="accent">W</span></div>
+        <div class="lbl">Output Power</div>
+      </div>
+      <div class="stat-block">
+        <div class="val">1080<span class="accent">nm</span></div>
+        <div class="lbl">Wavelength</div>
+      </div>
+      <div class="stat-block">
+        <div class="val">&lt;±1.5<span class="accent">%</span></div>
+        <div class="lbl">Power Stability</div>
+      </div>
+      <div class="stat-block">
+        <div class="val">5<span class="accent">kHz</span></div>
+        <div class="lbl">Max Modulation</div>
+      </div>
+      <div class="price-highlight">
+        <div class="was">£24,999</div>
+        <div class="now"><span class="sym">£</span>19,999</div>
+        <div class="badge">Early Bird Offer</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <div class="overview-inner">
+    <div class="overview-cols">
+      <div>
+        <div class="section-tag reveal">System Overview</div>
+        <h2 class="ov-title reveal">Precision Laser<br><span style="color:var(--orange)">At Industrial Scale</span></h2>
+        <p class="ov-body reveal">LASE-X1 is a high-performance 500W continuous-wave fiber laser source engineered for industrial manufacturing, additive manufacturing power delivery, and precision material processing. Built for demanding 24/7 production environments.</p>
+        <p class="ov-body reveal">With a 1080 ± 10 nm operating wavelength, the LaseX delivers excellent beam quality at all power levels — from 10% to 100% — maintaining power stability of less than ±1.5% over extended operation periods at ambient temperatures. This level of consistency is critical for repeatable results in SLS/SLM powder bed processes.</p>
+        <p class="ov-body reveal">Its RS232/AD control interface enables seamless integration into OEM laser systems, CNC equipment, and custom automation platforms. At just 14.5 kg and 80 mm in height, LaseX is engineered for space-constrained industrial integration.</p>
+      </div>
+      <div class="ov-aside">
+        <div class="ov-data-card reveal stagger-1">
+          <div class="lbl">Beam Quality</div>
+          <div class="val">M² &lt; 1.1</div>
+          <div class="desc">Near-diffraction-limited performance for maximum focus intensity</div>
+        </div>
+        <div class="ov-data-card reveal stagger-2">
+          <div class="lbl">Power Range</div>
+          <div class="val">10% – 100%</div>
+          <div class="desc">Adjustable in real-time via analog or RS232 control interface</div>
+        </div>
+        <div class="ov-data-card reveal stagger-3">
+          <div class="lbl">Operation Mode</div>
+          <div class="val">CW + Modulated</div>
+          <div class="desc">Switchable between continuous wave and pulsed modulation up to 5 kHz</div>
+        </div>
+        <div class="ov-data-card reveal stagger-4">
+          <div class="lbl">Output Connector</div>
+          <div class="val">QBH</div>
+          <div class="desc">12m output cable with QBH standard connector — industry universal</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="features-inner">
+    <div class="section-tag reveal">Engineering Detail</div>
+    <h2 class="feat-title reveal">Built For<br><span style="color:var(--orange)">Industrial Demands</span></h2>
+    <div class="feat-grid">
+      <div class="feat-card reveal stagger-1">
+        <div class="feat-icon-wrap">
+          <svg class="feat-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+        </div>
+        <div class="feat-text">
+          <div class="feat-name">Precision Beam Quality</div>
+          <div class="feat-desc">Near-diffraction-limited beam with M² &lt; 1.1 ensures maximum focus intensity at the workpiece. Consistent beam quality across the full power range from 10% to 100% nominal output — critical for process repeatability.</div>
+        </div>
+      </div>
+      <div class="feat-card reveal stagger-2">
+        <div class="feat-icon-wrap">
+          <svg class="feat-icon" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div class="feat-text">
+          <div class="feat-name">Stable Long-Cycle Operation</div>
+          <div class="feat-desc">Power stability maintained at less than ±1.5% over 2 hours of continuous operation at 25°C. Designed for uninterrupted industrial cycles without drift or thermal power variation affecting build quality.</div>
+        </div>
+      </div>
+      <div class="feat-card reveal stagger-3">
+        <div class="feat-icon-wrap">
+          <svg class="feat-icon" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <div class="feat-text">
+          <div class="feat-name">High Electro-Optical Efficiency</div>
+          <div class="feat-desc">Low total power consumption relative to output power, reducing operating costs over the machine lifecycle. Compact thermal management design minimises cooling system requirements and reduces infrastructure overhead.</div>
+        </div>
+      </div>
+      <div class="feat-card reveal stagger-4">
+        <div class="feat-icon-wrap">
+          <svg class="feat-icon" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <div class="feat-text">
+          <div class="feat-name">OEM Integration Ready</div>
+          <div class="feat-desc">RS232 and AD (analog) control interfaces provide full power control and status monitoring from external systems. Compatible with standard CNC, motion control, and automation PLC environments out of the box.</div>
+        </div>
+      </div>
+      <div class="feat-card reveal stagger-5">
+        <div class="feat-icon-wrap">
+          <svg class="feat-icon" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <div class="feat-text">
+          <div class="feat-name">Flexible Fiber Delivery</div>
+          <div class="feat-desc">Available with fiber core diameters of 14, 20, 25, or 50 µm to match the focusability requirements of different application types. 12m output cable length gives installation flexibility in complex system configurations.</div>
+        </div>
+      </div>
+      <div class="feat-card reveal stagger-6">
+        <div class="feat-icon-wrap">
+          <svg class="feat-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="feat-text">
+          <div class="feat-name">Robust Industrial Construction</div>
+          <div class="feat-desc">Designed for industrial environments with dust, vibration, and thermal tolerance requirements. Low maintenance design reduces service intervals and total cost of ownership over multi-year deployment cycles.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPLICATIONS -->
+<section>
+  <div class="apps-header">
+    <div class="section-tag reveal">Applications</div>
+    <h2 class="feat-title reveal" style="margin-bottom:48px">Where LaseX<br><span style="color:var(--orange)">Delivers Results</span></h2>
+  </div>
+  <div class="apps-wrap">
+    <div class="app-cell reveal stagger-1">
+      <svg class="app-icon" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      <div class="app-name">Precision Laser Cutting</div>
+      <div class="app-desc">Sheet metal, thin film, and precision component cutting with narrow kerf and minimal heat-affected zones. Ideal for stainless, mild steel, and titanium sheet work.</div>
+    </div>
+    <div class="app-cell reveal stagger-2">
+      <svg class="app-icon" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      <div class="app-name">Precision Welding</div>
+      <div class="app-desc">Deep-penetration laser welding for structural joints and hermetic sealing applications across automotive, aerospace, medical device, and electronics manufacturing.</div>
+    </div>
+    <div class="app-cell reveal stagger-3">
+      <svg class="app-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+      <div class="app-name">SLS / SLM Power Source</div>
+      <div class="app-desc">Direct integration into powder bed additive manufacturing systems as the primary laser source. Consistent power delivery and beam quality enable repeatable layer melting across build volumes.</div>
+    </div>
+    <div class="app-cell reveal stagger-4">
+      <svg class="app-icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9a16 16 0 0 0 6 6l.82-.82a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <div class="app-name">Sheet Metal Processing</div>
+      <div class="app-desc">High-throughput material processing including engraving, marking, heat treatment, and surface texturing of flat and 3D metal surfaces in production line environments.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECS -->
+<section id="specs">
+  <div class="specs-inner">
+    <div class="section-tag reveal">Technical Data</div>
+    <h2 class="specs-title reveal">Full Technical<br><span style="color:var(--orange)">Specifications</span></h2>
+    <div class="specs-layout">
+      <div>
+        <div class="spec-row reveal"><span class="spec-key">Output Power</span><span class="spec-val">500 W</span></div>
+        <div class="spec-row reveal stagger-1"><span class="spec-key">Wavelength</span><span class="spec-val">1080 ± 10 nm</span></div>
+        <div class="spec-row reveal stagger-2"><span class="spec-key">Fiber Core Diameter</span><span class="spec-val">14, 20, 25 or 50 µm</span></div>
+        <div class="spec-row reveal stagger-3"><span class="spec-key">Output Cable Length</span><span class="spec-val">12 m (QBH connector)</span></div>
+        <div class="spec-row reveal stagger-4"><span class="spec-key">Operation Mode</span><span class="spec-val">CW or Modulation</span></div>
+        <div class="spec-row reveal stagger-5"><span class="spec-key">Power Stability</span><span class="spec-val">&lt; ±1.5% (2h, 25°C)</span></div>
+      </div>
+      <div>
+        <div class="spec-row reveal"><span class="spec-key">Power Adjustment Range</span><span class="spec-val">10% – 100%</span></div>
+        <div class="spec-row reveal stagger-1"><span class="spec-key">Max Modulation Frequency</span><span class="spec-val">5 kHz</span></div>
+        <div class="spec-row reveal stagger-2"><span class="spec-key">Power Supply</span><span class="spec-val">220V AC, 50/60 Hz</span></div>
+        <div class="spec-row reveal stagger-3"><span class="spec-key">Power Consumption</span><span class="spec-val">1.5 kW</span></div>
+        <div class="spec-row reveal stagger-4"><span class="spec-key">Control Interface</span><span class="spec-val">RS232 / AD (Analog)</span></div>
+        <div class="spec-row reveal stagger-5"><span class="spec-key">Dimensions (H×W×D)</span><span class="spec-val">80 × 402 × 296 mm</span></div>
+      </div>
+    </div>
+    <div class="spec-row reveal" style="margin-top:2px"><span class="spec-key">Weight</span><span class="spec-val">~14.5 kg</span></div>
+  </div>
+</section>
+
+<!-- INTEGRATION -->
+<section id="integration">
+  <div class="int-inner">
+    <div>
+      <div class="section-tag reveal">OEM Integration</div>
+      <h2 class="int-title reveal">Drop-In Laser<br><span style="color:var(--orange)">For Your System</span></h2>
+      <p class="int-body reveal">LaseX is engineered to integrate directly into your existing or new-build laser system. The QBH output connector is the industry standard for fiber laser delivery heads, compatible with a wide range of cutting, welding, and additive manufacturing scan heads.</p>
+      <p class="int-body reveal">The dual RS232/analog control interface means LaseX can be driven from any standard CNC controller, PLC, or custom embedded system — no proprietary protocol dependencies. Full power control, enable/disable, and status monitoring in one clean interface.</p>
+      <div class="int-chips reveal">
+        <span class="int-chip">QBH Output</span>
+        <span class="int-chip">RS232 Control</span>
+        <span class="int-chip">Analog Input</span>
+        <span class="int-chip">CNC Compatible</span>
+        <span class="int-chip">PLC Ready</span>
+        <span class="int-chip">OEM Support</span>
+      </div>
+    </div>
+    <div class="int-visual reveal">
+      <div class="int-img-frame">
+        <img src="p33.png" alt="LaseX Integration">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<!-- <section id="pricing">
+  <div class="pricing-inner">
+    <div class="section-tag reveal" style="justify-content:center;margin-bottom:40px">System Pricing</div>
+    <div class="pricing-card reveal">
+      <div>
+        <div class="pricing-label">LASE-X1 500W — Early Bird Price</div>
+        <div class="price-was">£24,999</div>
+        <div class="price-now"><span class="currency">£</span>19,999</div>
+        <div class="price-badge">Early Bird Offer — Limited Units</div>
+      </div>
+      <div class="pricing-right">
+        <p>Secure your LaseX unit at early bird pricing. All systems include commissioning support, integration guidance, and technical documentation for OEM deployment.</p>
+        <ul>
+          <li>System commissioning &amp; testing support</li>
+          <li>OEM integration documentation</li>
+          <li>12-month component warranty</li>
+          <li>RS232/Analog setup &amp; configuration</li>
+          <li>Technical support &amp; applications advice</li>
+        </ul>
+        <a href="mailto:sales@lasefinity.com" class="order-btn">
+          Enquire to Order
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section> -->
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-label reveal">Ready for Integration?</div>
+  <h2 class="cta-title reveal">Talk to Our<br><span style="color:var(--orange)">Laser Experts</span></h2>
+  <p class="cta-sub reveal">Whether you're integrating LaseX into an existing system or building a new application from the ground up, our team can help you evaluate fit, beam delivery, and control setup.</p>
+  <div class="cta-btns reveal">
+    <a href="mailto:sales@lasefinity.com" class="btn-primary" style="cursor:pointer">
+      Contact Sales
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+    <a href="index.html#systems" class="btn-secondary" style="cursor:pointer">← View All Products</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="logo1.png" alt="Lasefinity" class="footer-logo-img">
+      <p>Industrial metal 3D printing systems — LPBF, DED, and fiber laser technology made accessible.</p>
+    </div>
+    <div class="footer-links-inline">
+      <a href="fusionx.html">FusionX</a>
+      <a href="wirex.html">WireX</a>
+      <a href="lasex.html">LaseX</a>
+      <a href="about.html">About</a>
+      <a href="mailto:sales@lasefinity.com">Contact</a>
+    </div>
+  </div>
+  <div class="footer-copy">© 2026 Lasefinity Ltd. · XMP House, 2 Starnhill Close, Ecclesfield, Sheffield, S35 9TG, UK · sales@lasefinity.com</div>
+</footer>
+
+<script>
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx + 'px'; cursor.style.top = my + 'px'; });
+(function ringLoop() { rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12; ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; requestAnimationFrame(ringLoop); })();
+document.querySelectorAll('a, button, [onclick]').forEach(el => {
+  el.addEventListener('mouseenter', () => { ring.style.width = '56px'; ring.style.height = '56px'; });
+  el.addEventListener('mouseleave', () => { ring.style.width = '36px'; ring.style.height = '36px'; });
+});
+const bar = document.getElementById('loader-bar');
+const pct = document.getElementById('loader-pct');
+const loader = document.getElementById('loader');
+let p = 0;
+const iv = setInterval(() => {
+  p += Math.random() * 6 + 2;
+  if (p >= 100) { p = 100; clearInterval(iv); setTimeout(() => loader.classList.add('hidden'), 400); }
+  bar.style.width = p + '%'; pct.textContent = Math.floor(p) + '%';
+}, 40);
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 50); });
+const ro = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0.12 });
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => ro.observe(el));
+</script>
+</body>
+</html>

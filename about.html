@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>About Us — Lasinfinity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;800;900&family=Barlow:wght@300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #050505;
+    --bg2: #0a0a0a;
+    --bg3: #0f0f0f;
+    --orange: #FF6A00;
+    --orange2: #FF8C32;
+    --orange-dim: rgba(255,106,0,0.15);
+    --orange-glow: rgba(255,106,0,0.4);
+    --white: #F5F5F5;
+    --muted: #888;
+    --border: rgba(255,106,0,0.18);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ─── CUSTOM CURSOR ─────────────────────── */
+  #cursor {
+    width: 12px; height: 12px;
+    background: var(--orange); border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: transform .1s, width .2s, height .2s, opacity .2s;
+  }
+  #cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(255,106,0,0.6); border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%,-50%);
+    transition: transform .15s ease, width .25s, height .25s;
+  }
+  body:hover #cursor { opacity: 1; }
+
+  /* ─── SCROLLBAR ─────────────────────────── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 2px; }
+
+  /* ─── NAVBAR ────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex; align-items: center;
+    padding: 0 40px; height: 68px;
+    border-bottom: 1px solid transparent;
+    transition: background .4s, border-color .4s, backdrop-filter .4s;
+  }
+  nav.scrolled {
+    background: rgba(5,5,5,0.88);
+    border-color: var(--border);
+    backdrop-filter: blur(18px);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none; flex-shrink: 0;
+  }
+  .nav-logo-icon {
+    width: 34px; height: 34px; background: var(--orange);
+    clip-path: polygon(50% 0%, 100% 35%, 80% 100%, 20% 100%, 0% 35%);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 16px var(--orange-glow);
+    animation: logoPulse 3s ease-in-out infinite;
+  }
+  @keyframes logoPulse {
+    0%,100% { box-shadow: 0 0 16px var(--orange-glow); }
+    50% { box-shadow: 0 0 32px var(--orange-glow), 0 0 60px rgba(255,106,0,.2); }
+  }
+  .nav-logo-icon svg { width: 14px; height: 14px; fill: #000; }
+  .nav-logo-text { line-height: 1; }
+  .nav-logo-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 18px;
+    letter-spacing: .15em; color: var(--white); text-transform: uppercase;
+  }
+  .nav-logo-tagline {
+    font-size: 8px; color: var(--muted);
+    letter-spacing: .2em; text-transform: uppercase;
+    font-family: 'Share Tech Mono', monospace;
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 32px;
+    list-style: none;
+    position: absolute; left: 50%; transform: translateX(-50%);
+  }
+  .nav-links a {
+    text-decoration: none; font-size: 12px; font-weight: 500;
+    letter-spacing: .14em; text-transform: uppercase;
+    color: rgba(245,245,245,0.7); transition: color .2s; position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute;
+    bottom: -4px; left: 0; right: 0;
+    height: 1px; background: var(--orange);
+    transform: scaleX(0); transform-origin: left; transition: transform .25s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--white); }
+  .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+  .nav-cta {
+    margin-left: auto; background: var(--orange);
+    color: #000; font-weight: 700; font-size: 11px;
+    letter-spacing: .18em; text-transform: uppercase;
+    padding: 10px 24px; text-decoration: none; border: none; cursor: none;
+    position: relative; overflow: hidden;
+    transition: box-shadow .3s, transform .2s;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  }
+  .nav-cta::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,.25));
+    opacity: 0; transition: opacity .3s;
+  }
+  .nav-cta:hover { box-shadow: 0 0 30px var(--orange-glow); transform: translateY(-1px); }
+  .nav-cta:hover::before { opacity: 1; }
+
+  /* ─── ABOUT HERO ────────────────────────── */
+  #about-hero {
+    position: relative;
+    min-height: 60vh;
+    display: flex; align-items: flex-end;
+    padding: 0 56px 80px;
+    overflow: hidden;
+    background: var(--bg);
+  }
+  .ah-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 70% at 80% 40%, rgba(255,100,0,.12) 0%, transparent 60%),
+      linear-gradient(108deg, rgba(5,5,5,1) 0%, rgba(5,5,5,0.85) 40%, rgba(5,5,5,0.6) 70%, rgba(5,5,5,0.4) 100%),
+      url('hero.png') 70% center / cover no-repeat;
+  }
+  .ah-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,106,0,.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,106,0,.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridDrift 24s linear infinite; opacity: .45;
+  }
+  @keyframes gridDrift {
+    0% { transform: translate(0,0); }
+    100% { transform: translate(60px,60px); }
+  }
+  .ah-vignette {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(5,5,5,.98) 0%, rgba(5,5,5,.4) 40%, transparent 70%);
+    pointer-events: none;
+  }
+  .ah-scan {
+    position: absolute; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,106,0,.35), transparent);
+    animation: scanDown 10s linear infinite; pointer-events: none;
+  }
+  @keyframes scanDown {
+    0% { top: 0; opacity: .7; }
+    100% { top: 100%; opacity: 0; }
+  }
+  .ah-content { position: relative; z-index: 2; max-width: 720px; }
+  .ah-tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px; letter-spacing: .28em; text-transform: uppercase;
+    color: var(--orange); margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+    opacity: 0; transform: translateY(20px);
+    animation: fadeUp .6s .3s forwards;
+  }
+  .ah-tag::before {
+    content: ''; width: 6px; height: 6px;
+    background: var(--orange); border-radius: 50%;
+    box-shadow: 0 0 8px var(--orange);
+    animation: blink 1.5s ease-in-out infinite;
+  }
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: .2; } }
+  .ah-h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(42px, 6vw, 76px);
+    font-weight: 900; text-transform: uppercase;
+    line-height: .92; letter-spacing: -.01em;
+    color: var(--white); margin-bottom: 20px;
+    opacity: 0; transform: translateY(30px);
+    animation: fadeUp .7s .5s forwards;
+  }
+  .ah-h1 .accent { color: var(--orange); text-shadow: 0 0 40px rgba(255,106,0,.5); }
+  .ah-sub {
+    font-size: 15px; line-height: 1.7;
+    color: rgba(245,245,245,.55); max-width: 560px;
+    opacity: 0; transform: translateY(20px);
+    animation: fadeUp .6s .7s forwards;
+  }
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+  /* ─── SECTION COMMON ────────────────────── */
+  .section-tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px; letter-spacing: .28em; color: var(--orange);
+    text-transform: uppercase; margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-tag::after {
+    content: ''; flex: 1; max-width: 40px;
+    height: 1px; background: var(--orange); opacity: .4;
+  }
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 900; text-transform: uppercase;
+    line-height: .95; letter-spacing: -.01em;
+  }
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity .7s, transform .7s;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left {
+    opacity: 0; transform: translateX(-40px);
+    transition: opacity .7s, transform .7s;
+  }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right {
+    opacity: 0; transform: translateX(40px);
+    transition: opacity .7s, transform .7s;
+  }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+  .stagger-1 { transition-delay: .1s !important; }
+  .stagger-2 { transition-delay: .2s !important; }
+  .stagger-3 { transition-delay: .3s !important; }
+  .stagger-4 { transition-delay: .4s !important; }
+
+  /* ─── ABOUT STORY ───────────────────────── */
+  #about-story {
+    padding: 100px 56px;
+    max-width: 1400px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1.6fr; gap: 80px;
+    align-items: start;
+  }
+  .story-left { position: sticky; top: 100px; }
+  .story-heading {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(36px, 4.5vw, 60px);
+    font-weight: 900; text-transform: uppercase;
+    line-height: .92; margin-bottom: 28px;
+  }
+  .story-heading .accent { color: var(--orange); }
+  .story-divider {
+    width: 48px; height: 2px;
+    background: linear-gradient(90deg, var(--orange), var(--orange2));
+    margin-bottom: 28px;
+  }
+  .story-meta {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .story-paragraphs { }
+  .story-p {
+    font-size: 15px; line-height: 1.8;
+    color: rgba(245,245,245,.62);
+    margin-bottom: 24px;
+  }
+  .story-p:first-child { font-size: 17px; color: rgba(245,245,245,.8); font-weight: 500; }
+  .story-p strong { color: var(--white); font-weight: 600; }
+  .story-highlight {
+    background: rgba(255,106,0,.07);
+    border-left: 2px solid var(--orange);
+    padding: 20px 24px;
+    margin: 32px 0;
+    font-size: 15px; line-height: 1.7;
+    color: rgba(245,245,245,.75);
+    font-style: italic;
+  }
+
+  /* ─── VALUES STRIP ──────────────────────── */
+  #about-values {
+    padding: 80px 40px;
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .values-header {
+    text-align: center; margin-bottom: 60px;
+  }
+  .values-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .value-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 36px 28px;
+    position: relative; overflow: hidden;
+    transition: border-color .3s, transform .3s, box-shadow .3s;
+    cursor: none;
+  }
+  .value-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--orange), var(--orange2), transparent);
+    transform: scaleX(0); transform-origin: left; transition: transform .4s;
+  }
+  .value-card:hover { border-color: rgba(255,106,0,.3); transform: translateY(-4px); box-shadow: 0 16px 48px rgba(255,106,0,.1); }
+  .value-card:hover::before { transform: scaleX(1); }
+  .value-icon {
+    width: 48px; height: 48px;
+    background: rgba(255,106,0,.1); border: 1px solid rgba(255,106,0,.2);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+    clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+    transition: background .3s, box-shadow .3s;
+  }
+  .value-card:hover .value-icon { background: rgba(255,106,0,.18); box-shadow: 0 0 20px rgba(255,106,0,.2); }
+  .value-icon svg { width: 22px; height: 22px; stroke: var(--orange); fill: none; stroke-width: 1.5; }
+  .value-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: .06em; color: var(--white); margin-bottom: 10px;
+  }
+  .value-desc { font-size: 13px; line-height: 1.65; color: var(--muted); }
+
+  /* ─── TEAM / EXPERTISE ──────────────────── */
+  #about-expertise {
+    padding: 100px 56px;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .expertise-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    margin-top: 56px;
+  }
+  .expertise-card {
+    background: var(--bg2); border: 1px solid var(--border);
+    padding: 28px; transition: border-color .3s, transform .3s;
+    cursor: none;
+  }
+  .expertise-card:hover { border-color: rgba(255,106,0,.3); transform: translateY(-3px); }
+  .exp-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 48px; font-weight: 900;
+    color: rgba(255,106,0,.15); line-height: 1;
+    margin-bottom: 12px; letter-spacing: -.02em;
+  }
+  .exp-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 17px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: .06em; color: var(--white); margin-bottom: 8px;
+  }
+  .exp-text { font-size: 13px; line-height: 1.65; color: var(--muted); }
+
+  /* ─── CTA ───────────────────────────────── */
+  #about-cta {
+    padding: 100px 40px;
+    text-align: center;
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, #070504, #0a0805);
+  }
+  #about-cta::before {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 50% 50%, rgba(255,80,0,.12), transparent),
+      repeating-linear-gradient(45deg, rgba(255,106,0,.015) 0, rgba(255,106,0,.015) 1px, transparent 1px, transparent 40px);
+  }
+  .cta-glow {
+    position: absolute; width: 600px; height: 300px;
+    background: radial-gradient(ellipse, rgba(255,106,0,.15), transparent);
+    left: 50%; top: 50%; transform: translate(-50%,-50%);
+    pointer-events: none; animation: ctaGlowPulse 4s ease-in-out infinite;
+  }
+  @keyframes ctaGlowPulse { 0%,100% { opacity:.6; } 50% { opacity:1; } }
+  .cta-content { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; }
+  .cta-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 900; text-transform: uppercase; line-height: .92;
+    margin-bottom: 20px;
+  }
+  .cta-title .accent { color: var(--orange); }
+  .cta-sub {
+    font-size: 16px; color: var(--muted); margin-bottom: 40px;
+    line-height: 1.7;
+  }
+  .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--orange); color: #000; font-weight: 700;
+    font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
+    padding: 14px 28px; text-decoration: none; cursor: none;
+    transition: box-shadow .3s, transform .2s;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  }
+  .btn-primary:hover {
+    box-shadow: 0 0 40px rgba(255,106,0,.6), 0 8px 24px rgba(255,106,0,.3);
+    transform: translateY(-2px);
+  }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: transparent; border: 1px solid rgba(255,255,255,.2);
+    color: var(--white); font-weight: 600;
+    font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
+    padding: 14px 28px; text-decoration: none; cursor: none;
+    transition: border-color .3s, box-shadow .3s, transform .2s;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  }
+  .btn-secondary:hover {
+    border-color: var(--orange); box-shadow: 0 0 20px rgba(255,106,0,.15); transform: translateY(-2px);
+  }
+
+  /* ─── FOOTER ────────────────────────────── */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 80px 40px 40px;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr 1.2fr;
+    gap: 40px; margin-bottom: 60px;
+  }
+  .footer-brand p {
+    font-size: 13px; line-height: 1.7;
+    color: var(--muted); margin: 16px 0 24px; max-width: 240px;
+  }
+  .footer-social { display: flex; gap: 12px; }
+  .footer-social a {
+    width: 32px; height: 32px;
+    border: 1px solid rgba(255,106,0,.2);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted); text-decoration: none;
+    transition: border-color .2s, color .2s, box-shadow .2s;
+  }
+  .footer-social a:hover { border-color: var(--orange); color: var(--orange); box-shadow: 0 0 10px rgba(255,106,0,.2); }
+  .footer-social svg { width: 14px; height: 14px; fill: currentColor; }
+  .footer-col h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--white); margin-bottom: 20px;
+    padding-bottom: 10px; border-bottom: 1px solid rgba(255,106,0,.15);
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 10px; }
+  .footer-col a { font-size: 13px; color: var(--muted); text-decoration: none; transition: color .2s; }
+  .footer-col a:hover { color: var(--orange); }
+  .footer-contact-item {
+    display: flex; gap: 10px; align-items: flex-start;
+    font-size: 13px; color: var(--muted); margin-bottom: 12px;
+  }
+  .footer-contact-item svg { width: 14px; height: 14px; stroke: var(--orange); fill: none; stroke-width: 1.5; flex-shrink: 0; margin-top: 2px; }
+  .footer-bottom {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 28px; border-top: 1px solid rgba(255,255,255,.06);
+  }
+  .footer-copy {
+    font-size: 12px; color: rgba(255,255,255,.25);
+    font-family: 'Share Tech Mono', monospace; letter-spacing: .08em;
+  }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { font-size: 12px; color: rgba(255,255,255,.25); text-decoration: none; transition: color .2s; }
+  .footer-links a:hover { color: var(--orange); }
+
+  /* ─── MOBILE ────────────────────────────── */
+  @media (max-width: 900px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    #about-hero { padding: 0 20px 60px; min-height: 50vh; }
+    #about-story { grid-template-columns: 1fr; padding: 60px 24px; gap: 40px; }
+    .story-left { position: static; }
+    .values-grid { grid-template-columns: 1fr 1fr; }
+    .expertise-grid { grid-template-columns: 1fr; }
+    #about-expertise { padding: 60px 24px; }
+    #about-cta { padding: 80px 24px; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    footer { padding: 60px 20px 30px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+    </div>
+    <div class="nav-logo-text">
+      <div class="nav-logo-name">Lasinfinity</div>
+      <div class="nav-logo-tagline">Shaping the Future</div>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="index.html#systems">Systems</a></li>
+    <li><a href="index.html#video-section">Technology</a></li>
+    <li><a href="index.html#industries">Industries</a></li>
+    <li><a href="#">Materials</a></li>
+    <li><a href="about.html" class="active">About Us</a></li>
+    <li><a href="#">Resources</a></li>
+  </ul>
+
+  <a href="index.html#cta" class="nav-cta">Book a Demo →</a>
+</nav>
+
+<!-- ═══ HERO ═══════════════════════════════════════════════ -->
+<section id="about-hero">
+  <div class="ah-bg"></div>
+  <div class="ah-grid"></div>
+  <div class="ah-vignette"></div>
+  <div class="ah-scan"></div>
+
+  <div class="ah-content">
+    <div class="ah-tag">Lasefinity Ltd — Sheffield, UK</div>
+    <h1 class="ah-h1">
+      Research-Driven<br>
+      Engineering.<br>
+      <span class="accent">Industrial AM</span><br>
+      Within Reach.
+    </h1>
+    <p class="ah-sub">
+      LPBF and DED systems engineered for researchers, innovators, and manufacturers seeking industrial-grade additive manufacturing without legacy barriers.
+    </p>
+  </div>
+</section>
+
+<!-- ═══ STORY ═══════════════════════════════════════════════ -->
+<div id="about-story">
+
+  <div class="story-left reveal-left">
+    <div class="section-tag">Our Story</div>
+    <h2 class="story-heading">Who We<br>Are &amp; What<br>We <span class="accent">Stand For</span></h2>
+    <div class="story-divider"></div>
+    <p class="story-meta">Founded with purpose.<br>Built for the future.</p>
+  </div>
+
+  <div class="story-paragraphs reveal">
+    <p class="story-p">
+      <strong>Lasefinity Ltd</strong> is a UK-based advanced manufacturing technology company focused on making high-quality additive manufacturing systems more accessible, flexible, and affordable.
+    </p>
+    <p class="story-p">
+      We were founded with a clear purpose: to increase the uptake of additive manufacturing by reducing the barriers that often prevent SMEs, universities, and research organisations from accessing advanced machine technology. Our aim is to provide reliable AM systems that combine strong technical capability with affordability, openness, and ease of use.
+    </p>
+    <p class="story-p">
+      Our machines are produced through trusted manufacturing partners and built to Lasefinity specifications. This allows us to offer capable and cost-effective systems while maintaining a strong focus on quality, consistency, usability, and customer support.
+    </p>
+
+    <div class="story-highlight">
+      "Our team brings together expertise from academia, industry, research, and RTOs — giving Lasefinity a strong understanding of both advanced research requirements and practical industrial needs."
+    </div>
+
+    <p class="story-p">
+      The team has extensive experience in additive manufacturing, product development, system integration, high-end application development, laser-based processing, qualification and process optimisation. We have worked across different areas of AM to make the technology more open, flexible, and easier to use for researchers, SMEs, and industrial users.
+    </p>
+    <p class="story-p">
+      This background allows us to specify and supply AM systems that are practical, user-focused, and aligned with real-world applications — from material development and process research to education, prototyping, and small-batch manufacturing.
+    </p>
+    <p class="story-p">
+      Customer satisfaction is central to our approach. We work closely with our customers to understand their requirements and support them through selection, installation, training, and ongoing use.
+    </p>
+    <p class="story-p">
+      Lasefinity systems are designed to give users freedom and control. With <strong>fully open parameters</strong>, <strong>no AMU restrictions</strong>, and easy operation, our machines are ideal for users who want flexibility, transparency, and confidence in their additive manufacturing journey.
+    </p>
+  </div>
+
+</div>
+
+<!-- ═══ VALUES ══════════════════════════════════════════════ -->
+<section id="about-values">
+  <div class="values-header">
+    <div class="section-tag reveal" style="justify-content:center">Our Principles</div>
+    <h2 class="section-title reveal">What Drives Us</h2>
+  </div>
+
+  <div class="values-grid">
+
+    <div class="value-card reveal stagger-1">
+      <div class="value-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <div class="value-name">Accessible Technology</div>
+      <div class="value-desc">Industrial AM systems without the traditional price barrier — built for SMEs, universities, and research organisations.</div>
+    </div>
+
+    <div class="value-card reveal stagger-2">
+      <div class="value-icon">
+        <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <div class="value-name">Open &amp; Flexible</div>
+      <div class="value-desc">Fully open parameters, no AMU restrictions. Users get complete freedom and control over their processes.</div>
+    </div>
+
+    <div class="value-card reveal stagger-3">
+      <div class="value-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </div>
+      <div class="value-name">Research-Ready</div>
+      <div class="value-desc">Built for universities, RTOs, and innovation teams who need advanced capability and academic openness.</div>
+    </div>
+
+    <div class="value-card reveal stagger-4">
+      <div class="value-icon">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <div class="value-name">Customer-Centric</div>
+      <div class="value-desc">Supported from selection through ongoing use — we work with you to ensure your AM journey is successful.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ EXPERTISE ════════════════════════════════════════════ -->
+<section id="about-expertise">
+  <div class="section-tag reveal">Our Expertise</div>
+  <h2 class="section-title reveal">Where Our<br>Knowledge Runs Deep</h2>
+
+  <div class="expertise-grid">
+
+    <div class="expertise-card reveal stagger-1">
+      <div class="exp-num">01</div>
+      <div class="exp-title">Additive Manufacturing Systems</div>
+      <div class="exp-text">Deep expertise in LPBF, DED, and hybrid AM systems — from specification and commissioning through to process optimisation and qualification.</div>
+    </div>
+
+    <div class="expertise-card reveal stagger-2">
+      <div class="exp-num">02</div>
+      <div class="exp-title">Laser-Based Processing</div>
+      <div class="exp-text">Advanced knowledge of fiber laser technology, beam delivery, melt pool dynamics, and process control across a range of industrial applications.</div>
+    </div>
+
+    <div class="expertise-card reveal stagger-3">
+      <div class="exp-num">03</div>
+      <div class="exp-title">System Integration</div>
+      <div class="exp-text">Experienced in integrating AM systems into existing production environments, with expertise in software, controls, and workflow automation.</div>
+    </div>
+
+    <div class="expertise-card reveal stagger-1">
+      <div class="exp-num">04</div>
+      <div class="exp-title">Material Development</div>
+      <div class="exp-text">Hands-on experience developing and qualifying new materials across stainless steels, titanium alloys, superalloys, and high-entropy alloys.</div>
+    </div>
+
+    <div class="expertise-card reveal stagger-2">
+      <div class="exp-num">05</div>
+      <div class="exp-title">Academia &amp; Industry Liaison</div>
+      <div class="exp-text">A team that bridges the gap between university research and industrial production — enabling technology transfer and real-world adoption.</div>
+    </div>
+
+    <div class="expertise-card reveal stagger-3">
+      <div class="exp-num">06</div>
+      <div class="exp-title">Customer &amp; Application Support</div>
+      <div class="exp-text">End-to-end support from initial consultation and system selection through installation, training, and long-term technical assistance.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ CTA ══════════════════════════════════════════════════ -->
+<section id="about-cta">
+  <div class="cta-glow"></div>
+  <div class="cta-content reveal">
+    <div class="section-tag" style="justify-content:center;margin-bottom:20px">Get Started</div>
+    <h2 class="cta-title">
+      Ready to Move<br>
+      <span class="accent">Forward?</span>
+    </h2>
+    <p class="cta-sub">
+      Whether you are an SME exploring AM for the first time, a university developing new materials, or a research organisation looking for an open and flexible platform — Lasefinity is here to help you move forward.
+    </p>
+    <div class="cta-btns">
+      <a href="index.html#systems" class="btn-primary">
+        Explore Our Systems
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="mailto:sales@lasefinity.com" class="btn-secondary">
+        Contact Us →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="nav-logo" style="margin-bottom:12px">
+        <div class="nav-logo-icon" style="animation:none;box-shadow:0 0 16px var(--orange-glow)">
+          <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <div class="nav-logo-text">
+          <div class="nav-logo-name">Lasinfinity</div>
+          <div class="nav-logo-tagline">Shaping the Future</div>
+        </div>
+      </div>
+      <p>Pioneering the future of manufacturing with advanced metal additive manufacturing systems designed for accessibility and performance.</p>
+      <div class="footer-social">
+        <a href="#" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="#" title="YouTube"><svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.97C18.88 4 12 4 12 4s-6.88 0-8.59.45A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.45a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg></a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Systems</h4>
+      <ul>
+        <li><a href="index.html#systems">FusionX</a></li>
+        <li><a href="index.html#systems">WireX</a></li>
+        <li><a href="index.html#systems">LaseX</a></li>
+        <li><a href="index.html#systems">All Systems</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Technology</h4>
+      <ul>
+        <li><a href="#">LPBF Technology</a></li>
+        <li><a href="#">DED Process</a></li>
+        <li><a href="#">Software</a></li>
+        <li><a href="#">Innovation</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="#">Downloads</a></li>
+        <li><a href="#">Case Studies</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Support</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">News &amp; Media</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Get In Touch</h4>
+      <div class="footer-contact-item">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        sales@lasefinity.com
+      </div>
+      <div class="footer-contact-item">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="3"/><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/></svg>
+        XMP House, 2 Starnhill Close,<br>Ecclesfield, Sheffield, S35 9TG, UK
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 Lasefinity Ltd. All rights reserved.</div>
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms &amp; Conditions</a>
+      <a href="#">Cookie Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ─── CURSOR ─────────────────────────────── */
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top = my + 'px';
+});
+
+function animRing() {
+  rx += (mx - rx) * .12;
+  ry += (my - ry) * .12;
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+
+document.querySelectorAll('a, button, .value-card, .expertise-card').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.width = '20px'; cursor.style.height = '20px';
+    ring.style.width = '52px'; ring.style.height = '52px';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.width = '12px'; cursor.style.height = '12px';
+    ring.style.width = '36px'; ring.style.height = '36px';
+  });
+});
+
+/* ─── NAVBAR SCROLL ──────────────────────── */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+/* ─── SCROLL REVEAL ──────────────────────── */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  });
+}, { threshold: .1, rootMargin: '0px 0px -60px 0px' });
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
