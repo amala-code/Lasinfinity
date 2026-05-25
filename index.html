@@ -138,27 +138,32 @@
     position: fixed; top: 0; left: 0; right: 0;
     z-index: 1000;
     display: flex; align-items: center;
-    padding: 50px 40px;
-    height: 68px;
-    border-bottom: 1px solid transparent;
-    transition: background .4s, border-color .4s, backdrop-filter .4s;
+    padding: 0 40px;
+    height: 56px;
+    background: rgba(245, 243, 240, 0.97);
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    transition: background .4s, border-color .4s, backdrop-filter .4s, box-shadow .4s;
   }
   nav.scrolled {
-    background: rgba(5,5,5,0.88);
-    border-color: var(--border);
+    background: rgba(245, 243, 240, 0.98);
+    border-color: rgba(0,0,0,0.12);
     backdrop-filter: blur(18px);
+    box-shadow: 0 2px 20px rgba(0,0,0,0.08);
   }
 
   .nav-logo {
     display: flex; align-items: center; gap: 10px;
     text-decoration: none; flex-shrink: 0;
   }
-  .nav-logo-img {
 
-    height: 230px;
-    width: 294px;
+.nav-logo-img {
+    height: 34px;
+    width: 135px;
+}
+
+
     
-  }
+  
   .nav-logo-icon {
     width: 34px; height: 34px;
     background: var(--orange);
@@ -195,7 +200,7 @@
     text-decoration: none;
     font-size: 12px; font-weight: 500;
     letter-spacing: .14em; text-transform: uppercase;
-    color: rgba(245,245,245,0.7);
+    color: rgba(30,30,30,0.75);
     transition: color .2s;
     position: relative;
   }
@@ -206,7 +211,7 @@
     transform: scaleX(0); transform-origin: left;
     transition: transform .25s;
   }
-  .nav-links a:hover { color: var(--white); }
+  .nav-links a:hover { color: #111; }
   .nav-links a:hover::after { transform: scaleX(1); }
 
   .nav-cta {
@@ -350,6 +355,97 @@
     display: flex; gap: 16px; flex-wrap: wrap;
     opacity: 0; transform: translateY(20px);
     animation: fadeUp .6s 1.05s forwards;
+  }
+
+  .hero-offer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    margin-bottom: 36px;
+    opacity: 0;
+    animation: fadeUp .6s 0.25s forwards;
+  }
+  .hero-offer-tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px; letter-spacing: .38em; text-transform: uppercase;
+    color: var(--orange); font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .hero-offer-starting {
+    font-family: 'Barlow', sans-serif;
+    font-size: 13px; font-weight: 400;
+    letter-spacing: .12em; text-transform: uppercase;
+    color: rgba(255,255,255,0.38);
+    margin-bottom: 2px;
+  }
+  .hero-offer-prices {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+  .hero-offer-old {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 28px; font-weight: 600; letter-spacing: .01em;
+    line-height: 1.2;
+    color: rgba(255,255,255,0.3);
+    text-decoration: line-through;
+    text-decoration-color: rgba(255,106,0,0.6);
+    text-decoration-thickness: 2px;
+  }
+  .hero-offer-new {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 42px; font-weight: 900; letter-spacing: -.01em;
+    line-height: 1.05;
+    color: var(--white);
+    animation: priceGlow 2.8s ease-in-out infinite;
+  }
+  @keyframes priceGlow {
+    0%,100% { text-shadow: 0 0 30px rgba(255,106,0,0.5), 0 0 70px rgba(255,106,0,0.18); }
+    50%      { text-shadow: 0 0 55px rgba(255,106,0,0.95), 0 0 110px rgba(255,106,0,0.4); }
+  }
+
+  /* ─── GALLERY STRIP (below systems) ─────────── */
+  #gallery-strip {
+    overflow: hidden;
+    padding: 0;
+    background: var(--bg2);
+    border-top: 1px solid rgba(255,106,0,0.1);
+    border-bottom: 1px solid rgba(255,106,0,0.1);
+    position: relative;
+  }
+  #gallery-strip::before,
+  #gallery-strip::after {
+    content: '';
+    position: absolute; top: 0; bottom: 0; width: 120px;
+    z-index: 2; pointer-events: none;
+  }
+  #gallery-strip::before { left: 0; background: linear-gradient(90deg, var(--bg2), transparent); }
+  #gallery-strip::after  { right: 0; background: linear-gradient(-90deg, var(--bg2), transparent); }
+  .gallery-track {
+    display: flex; align-items: center;
+    gap: 0;
+    width: max-content;
+    animation: galleryScroll 18s linear infinite;
+  }
+  .gallery-track:hover { animation-play-state: paused; }
+  @keyframes galleryScroll {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .gallery-img {
+    width: 320px; height: 200px;
+    object-fit: cover;
+    flex-shrink: 0;
+    filter: saturate(0.8) brightness(0.88);
+    transition: filter .4s, transform .4s;
+    border-right: 2px solid var(--bg2);
+  }
+  .gallery-img:hover {
+    filter: saturate(1) brightness(1.05);
+    transform: scale(1.03);
+    z-index: 1; position: relative;
   }
 
   .btn-primary {
@@ -504,13 +600,53 @@
   /* ─── HERO RIGHT — dynamic wrapper ───────────── */
   .hero-right {
     position: relative;
-    animation: metricsFloat 7s 2.2s ease-in-out infinite;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .hero-visual {
+    position: relative;
+    width: 100%;
+    animation: metricsFloat 6s ease-in-out infinite;
   }
 
   @keyframes metricsFloat {
     0%, 100% { transform: translateY(0px); }
-    50%       { transform: translateY(-9px); }
+    50%       { transform: translateY(-12px); }
   }
+
+  .hero-machine-img {
+    width: 100%;
+    max-height: 480px;
+    object-fit: contain;
+    object-position: center;
+    filter: drop-shadow(0 20px 60px rgba(255,106,0,0.25));
+    opacity: 0;
+    animation: fadeUp .8s 1s forwards;
+  }
+
+  .hero-vis-tag {
+    position: absolute;
+    background: rgba(5,5,5,0.88);
+    border: 1px solid rgba(255,106,0,0.5);
+    backdrop-filter: blur(10px);
+    padding: 8px 14px;
+    clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+    box-shadow: 0 0 16px rgba(255,106,0,0.15);
+    opacity: 0; animation: fadeUp .6s forwards;
+  }
+  .ft-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 8px; letter-spacing: .2em; color: var(--orange);
+    text-transform: uppercase; display: block; margin-bottom: 2px;
+  }
+  .ft-val {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px; font-weight: 800; color: var(--white);
+    letter-spacing: .04em;
+  }
+  .hero-vis-tag-1 { top: 12%; left: -8%; animation-delay: 1.2s; }
+  .hero-vis-tag-2 { bottom: 22%; right: -4%; animation-delay: 1.5s; }
+  .hero-vis-tag-3 { bottom: 6%;  left: 10%; animation-delay: 1.8s; }
 
   .hero-right::before {
     content: ''; position: absolute; inset: -48px;
@@ -1649,8 +1785,21 @@
   }
 
   /* ─── CARD DUAL ACTIONS ──────────────────────── */
+  .card-price {
+    display: flex; align-items: center; gap: 10px;
+    margin-top: 14px; padding-top: 14px;
+    border-top: 1px solid rgba(255,106,0,0.15);
+  }
+  .card-price-old {
+    font-size: 12px; color: var(--muted);
+    text-decoration: line-through;
+  }
+  .card-price-new {
+    font-size: 15px; font-weight: 700; color: var(--orange);
+    font-family: 'Barlow Condensed', sans-serif; letter-spacing: .04em;
+  }
   .card-actions {
-    display: flex; gap: 10px; margin-top: 16px;
+    display: flex; gap: 10px; margin-top: 12px;
   }
   .btn-card-primary {
     flex: 1;
@@ -1918,7 +2067,7 @@
 <!-- ═══ NAVBAR ══════════════════════════════════════════ -->
 <nav id="navbar">
   <a href="#" class="nav-logo">
-    <img src="logo.png" alt="Lasinfinity" class="nav-logo-img">
+    <img src="logo1.png" alt="Lasinfinity" class="nav-logo-img">
   </a>
 
   <ul class="nav-links">
@@ -1952,15 +2101,23 @@
 
   <div class="hero-content">
     <div class="hero-left">
-      <div class="hero-badge">LPBF &amp; DED Systems</div>
+      <div class="hero-offer">
+        <span class="hero-offer-tag">Launch Offer</span>
+        <span class="hero-offer-starting">Starting from</span>
+        <div class="hero-offer-prices">
+          <span class="hero-offer-old">£24,999</span>
+          <span class="hero-offer-new">£19,999</span>
+        </div>
+      </div>
+      <div class="hero-badge">L-PBF &amp; DED Systems</div>
       <h1 class="hero-h1">
-        Industrial Additive<br>
-        Manufacturing.<br>
-        <span class="accent">Re-engineered</span><br>
-        for Accessibility.
+        Industrial Metal<br>
+        3D Printing.<br>
+        <span class="accent">Accessible.</span><br>
+        Powerful.
       </h1>
       <p class="hero-sub">
-        LPBF and DED systems engineered for serious manufacturing, research, and product development — without legacy barriers.
+        Affordable industrial-quality L-PBF and DED systems — open parameters, compact design, ready for complex manufacturing and research.
       </p>
       <div class="hero-btns">
         <a href="#systems" class="btn-primary">
@@ -1977,8 +2134,24 @@
     </div>
 
     <div class="hero-right">
-  
+      <div class="hero-visual">
+        <img src="hero1.png" alt="Lasinfinity Metal 3D Printer" class="hero-machine-img">
+        <div class="hero-vis-tag hero-vis-tag-1">
+          <span class="ft-label">Technology</span>
+          <span class="ft-val">L-PBF &amp; DED</span>
+        </div>
+        <div class="hero-vis-tag hero-vis-tag-2">
+          <span class="ft-label">Accuracy</span>
+          <span class="ft-val">±0.1 mm</span>
+        </div>
+        <div class="hero-vis-tag hero-vis-tag-3">
+          <span class="ft-label">Laser Power</span>
+          <span class="ft-val">500 W</span>
+        </div>
+      </div>
+    </div>
 
+      <!-- metrics removed -->
       <!-- <div class="hero-metrics reveal-right">
         <div class="metric-row">
           <div class="metric-icon">
@@ -2042,43 +2215,12 @@
         </div>
       </div> -->
 
-    
-    </div>
-  </div>
-
   <div class="hero-scroll">
     <span>Scroll</span>
     <div class="scroll-line"></div>
   </div>
 </section>
 
-<!-- ═══ TRUSTED BY ════════════════════════════════════════ -->
-<div id="trusted">
-  <div class="trusted-label">
-    <p>Trusted By</p>
-    <p>Industry Leaders</p>
-  </div>
-  <div class="trusted-divider"></div>
-  <div class="logos-track-wrap">
-    <div class="logos-track" id="logos-track">
-      <span class="logo-item">✈ Boeing</span>
-      <span class="logo-item">◆ Airbus</span>
-      <span class="logo-item">⚙ GE</span>
-      <span class="logo-item">⚜ Rolls Royce</span>
-      <span class="logo-item">◈ Safran</span>
-      <span class="logo-item">▲ Lockheed</span>
-      <span class="logo-item">◎ Pratt &amp; Whitney</span>
-      <!-- duplicate for seamless loop -->
-      <span class="logo-item">✈ Boeing</span>
-      <span class="logo-item">◆ Airbus</span>
-      <span class="logo-item">⚙ GE</span>
-      <span class="logo-item">⚜ Rolls Royce</span>
-      <span class="logo-item">◈ Safran</span>
-      <span class="logo-item">▲ Lockheed</span>
-      <span class="logo-item">◎ Pratt &amp; Whitney</span>
-    </div>
-  </div>
-</div>
 
 <!-- ═══ SYSTEMS ══════════════════════════════════════════ -->
 <section id="systems">
@@ -2114,6 +2256,10 @@
             Materials: SS, Ti, Superalloys &amp; More
           </div>
         </div>
+        <div class="card-price">
+          <span class="card-price-old">£24,999</span>
+          <span class="card-price-new">£19,999</span>
+        </div>
         <div class="card-actions">
           <a href="fusionx.html" class="btn-card-primary">View Product</a>
           <a href="#cta" class="btn-card-secondary">Contact Us</a>
@@ -2144,6 +2290,10 @@
             <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
             Wire-Fed DED — No Powder Dust Risk
           </div>
+        </div>
+        <div class="card-price">
+          <span class="card-price-old">£24,999</span>
+          <span class="card-price-new">£19,999</span>
         </div>
         <div class="card-actions">
           <a href="wirex.html" class="btn-card-primary">View Product</a>
@@ -2176,6 +2326,10 @@
             Applications: Cutting, Welding, SLS/SLM
           </div>
         </div>
+        <div class="card-price">
+          <span class="card-price-old">£4,999</span>
+          <span class="card-price-new">£3,999</span>
+        </div>
         <div class="card-actions">
           <a href="lasex.html" class="btn-card-primary">View Product</a>
           <a href="#cta" class="btn-card-secondary">Contact Us</a>
@@ -2185,6 +2339,22 @@
 
   </div>
 </section>
+
+<!-- ═══ GALLERY STRIP ════════════════════════════════════ -->
+<div id="gallery-strip">
+  <div class="gallery-track">
+    <img class="gallery-img" src="l1.jpeg" alt="">
+    <img class="gallery-img" src="l2.jpeg" alt="">
+    <img class="gallery-img" src="l3.jpeg" alt="">
+    <img class="gallery-img" src="l1.jpeg" alt="">
+    <img class="gallery-img" src="l2.jpeg" alt="">
+    <img class="gallery-img" src="l3.jpeg" alt="">
+    <img class="gallery-img" src="l1.jpeg" alt="">
+    <img class="gallery-img" src="l2.jpeg" alt="">
+    <img class="gallery-img" src="l3.jpeg" alt="">
+  </div>
+</div>
+
 <!-- ═══ INDUSTRIES ════════════════════════════════════════ -->
 <section id="industries">
   <div class="section-tag reveal">Industries We Serve</div>
@@ -2230,25 +2400,6 @@
   </div>
 </section>
 
-<!-- ═══ STATS ═════════════════════════════════════════════ -->
-<div id="stats">
-  <div class="stat-item reveal">
-    <div class="stat-num" data-target="15">0</div>
-    <div class="stat-label">Countries Deployed</div>
-  </div>
-  <div class="stat-item reveal stagger-2">
-    <div class="stat-num" data-target="200">0</div>
-    <div class="stat-label">Systems Installed</div>
-  </div>
-  <div class="stat-item reveal stagger-3">
-    <div class="stat-num" data-target="99.4" data-suffix="%">0</div>
-    <div class="stat-label">Uptime Guaranteed</div>
-  </div>
-  <div class="stat-item reveal stagger-4">
-    <div class="stat-num" data-target="10" data-suffix="x">0</div>
-    <div class="stat-label">Faster than CNC</div>
-  </div>
-</div>
 
 <!-- ═══ FULLSCREEN VIDEO ══════════════════════════════════ -->
 <section id="reel-section">
@@ -2286,31 +2437,31 @@
     <div class="why-features">
       <div class="why-card reveal stagger-1">
         <div class="why-card-icon">
-          <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
         </div>
-        <div class="why-card-title">Faster Production</div>
-        <div class="why-card-text">Up to 15× faster than traditional manufacturing. Radically reduce lead times without sacrificing precision.</div>
+        <div class="why-card-title">Compact by Design</div>
+        <div class="why-card-text">WireX fits any research lab bench at 550 × 520 × 820 mm. FusionX is production-ready without complex site preparation — industrial capability, minimal footprint.</div>
       </div>
       <div class="why-card reveal stagger-2">
         <div class="why-card-icon">
-          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         </div>
-        <div class="why-card-title">Material Optimization</div>
-        <div class="why-card-text">Up to 90% material utilization with minimal waste. Intelligent deposition paths maximize efficiency.</div>
+        <div class="why-card-title">Industrial-Grade Precision</div>
+        <div class="why-card-text">500W fiber laser with adjustable beam spot (50–200 µm), ±0.1 mm dimensional accuracy, and sealed inert-gas build chamber — engineered for aerospace and defense standards.</div>
       </div>
       <div class="why-card reveal stagger-3">
         <div class="why-card-icon">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
         </div>
-        <div class="why-card-title">AI Process Control</div>
-        <div class="why-card-text">Real-time monitoring and intelligent process control. Adaptive algorithms ensure consistent quality at every layer.</div>
+        <div class="why-card-title">Open Parameter Control</div>
+        <div class="why-card-text">Full access to all process parameters — laser power, scan speed, hatch spacing, layer thickness. No locked-down vendor settings. Your process, your way.</div>
       </div>
       <div class="why-card reveal stagger-4">
         <div class="why-card-icon">
-          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
         </div>
-        <div class="why-card-title">Industrial Grade</div>
-        <div class="why-card-text">Built for the toughest environments and highest industrial standards. Certified for aerospace and defense applications.</div>
+        <div class="why-card-title">Ready Within One Day</div>
+        <div class="why-card-text">All-in-one platform design — fully commissioned, calibrated, and printing within a single working day of arrival. Multi-format file support: STL, STEP, IGS, CATIA.</div>
       </div>
     </div>
   </div>
@@ -2381,215 +2532,7 @@
 
 
 
-<!-- ═══ TESTIMONIALS ══════════════════════════════════════ -->
-<section id="testimonials">
-  <div class="section-tag reveal" style="text-align:center;justify-content:center">Client Testimonials</div>
-  <h2 class="section-title reveal" style="text-align:center;margin:16px auto 0">Trusted By Industry<br><span style="color:var(--orange)">Leaders.</span></h2>
-
-  <div class="testi-marquee-wrap">
-    <div class="testi-track" id="testi-track">
-
-      <!-- ── Card 1 ── -->
-      <div class="testi-card">
-        <span class="testi-quote-icon">"</span>
-        <div class="testi-stars">
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        </div>
-        <p class="testi-text">Lasinfinity's WAAM system cut our titanium component lead time from 18 weeks to under 4. The accuracy and surface finish exceeded every specification set for our flight-critical structures.</p>
-        <div class="testi-person">
-          <img class="testi-avatar" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=92&h=92&fit=crop&crop=face" alt="Marcus Reid">
-          <div><div class="testi-name">Marcus Reid</div><div class="testi-role">VP Engineering · Aerostructures Intl</div></div>
-        </div>
-      </div>
-
-      <!-- ── Card 2 ── -->
-      <div class="testi-card">
-        <span class="testi-quote-icon">"</span>
-        <div class="testi-stars">
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        </div>
-        <p class="testi-text">We replaced three legacy machines with a single Model X2. Production throughput doubled, scrap rate dropped to near zero, and the AI monitoring catches deviations before they become defects.</p>
-        <div class="testi-person">
-          <img class="testi-avatar" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=92&h=92&fit=crop&crop=face" alt="Priya Sharma">
-          <div><div class="testi-name">Priya Sharma</div><div class="testi-role">Head of Manufacturing · Orbis Defense</div></div>
-        </div>
-      </div>
-
-      <!-- ── Card 3 ── -->
-      <div class="testi-card">
-        <span class="testi-quote-icon">"</span>
-        <div class="testi-stars">
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        </div>
-        <p class="testi-text">The Model X3's build volume lets us print subsea pipeline components in a single run that used to require 14 separate welds. Integrity tests have consistently exceeded DNV-GL requirements.</p>
-        <div class="testi-person">
-          <img class="testi-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=92&h=92&fit=crop&crop=face" alt="James Okonkwo">
-          <div><div class="testi-name">James Okonkwo</div><div class="testi-role">Chief Engineer · DeepSea Systems Group</div></div>
-        </div>
-      </div>
-
-      <!-- ── Card 4 ── -->
-      <div class="testi-card">
-        <span class="testi-quote-icon">"</span>
-        <div class="testi-stars">
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        </div>
-        <p class="testi-text">Integrating the X2 into our turbine blade repair workflow reduced rework cycles by 70%. The on-board thermal monitoring gives our metallurgists real-time insight we never had with traditional TIG repair.</p>
-        <div class="testi-person">
-          <img class="testi-avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=92&h=92&fit=crop&crop=face" alt="Dr. Aisha Malik">
-          <div><div class="testi-name">Dr. Aisha Malik</div><div class="testi-role">CTO · NovaTech Propulsion</div></div>
-        </div>
-      </div>
-
-      <!-- ── Card 5 ── -->
-      <div class="testi-card">
-        <span class="testi-quote-icon">"</span>
-        <div class="testi-stars">
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        </div>
-        <p class="testi-text">We produce large-diameter pressure vessel heads that previously needed 3-week forgings. With the Model X3 we're doing them in 48 hours from CAD to near-net-shape. The ROI was under 14 months.</p>
-        <div class="testi-person">
-          <img class="testi-avatar" src="https://images.unsplash.com/photo-1560250097-0dc405785ca6?w=92&h=92&fit=crop&crop=face" alt="Luca Ferretti">
-          <div><div class="testi-name">Luca Ferretti</div><div class="testi-role">Plant Manager · Meridian Heavy Industries</div></div>
-        </div>
-      </div>
-
-      <!-- ── Card 6 ── -->
-      <div class="testi-card">
-        <span class="testi-quote-icon">"</span>
-        <div class="testi-stars">
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        </div>
-        <p class="testi-text">Our offshore prop shaft brackets used to be the longest lead-time item in the build schedule. Lasinfinity eliminated that bottleneck entirely. Surface quality straight off the machine is genuinely impressive.</p>
-        <div class="testi-person">
-          <img class="testi-avatar" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=92&h=92&fit=crop&crop=face" alt="Sarah Chen">
-          <div><div class="testi-name">Sarah Chen</div><div class="testi-role">Director R&amp;D · Pacific Maritime Engineering</div></div>
-        </div>
-      </div>
-
-      <!-- ── Duplicate set for seamless loop ── -->
-      <div class="testi-card">
-        <span class="testi-quote-icon">"</span>
-        <div class="testi-stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
-        <p class="testi-text">Lasinfinity's WAAM system cut our titanium component lead time from 18 weeks to under 4. The accuracy and surface finish exceeded every specification set for our flight-critical structures.</p>
-        <div class="testi-person"><img class="testi-avatar" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=92&h=92&fit=crop&crop=face" alt="Marcus Reid"><div><div class="testi-name">Marcus Reid</div><div class="testi-role">VP Engineering · Aerostructures Intl</div></div></div>
-      </div>
-      <div class="testi-card">
-        <span class="testi-quote-icon">"</span>
-        <div class="testi-stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
-        <p class="testi-text">We replaced three legacy machines with a single Model X2. Production throughput doubled, scrap rate dropped to near zero, and the AI monitoring catches deviations before they become defects.</p>
-        <div class="testi-person"><img class="testi-avatar" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=92&h=92&fit=crop&crop=face" alt="Priya Sharma"><div><div class="testi-name">Priya Sharma</div><div class="testi-role">Head of Manufacturing · Orbis Defense</div></div></div>
-      </div>
-      <div class="testi-card">
-        <span class="testi-quote-icon">"</span>
-        <div class="testi-stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
-        <p class="testi-text">The Model X3's build volume lets us print subsea pipeline components in a single run that used to require 14 separate welds. Integrity tests have consistently exceeded DNV-GL requirements.</p>
-        <div class="testi-person"><img class="testi-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=92&h=92&fit=crop&crop=face" alt="James Okonkwo"><div><div class="testi-name">James Okonkwo</div><div class="testi-role">Chief Engineer · DeepSea Systems Group</div></div></div>
-      </div>
-      <div class="testi-card">
-        <span class="testi-quote-icon">"</span>
-        <div class="testi-stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
-        <p class="testi-text">Integrating the X2 into our turbine blade repair workflow reduced rework cycles by 70%. The on-board thermal monitoring gives our metallurgists real-time insight we never had with traditional TIG repair.</p>
-        <div class="testi-person"><img class="testi-avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=92&h=92&fit=crop&crop=face" alt="Dr. Aisha Malik"><div><div class="testi-name">Dr. Aisha Malik</div><div class="testi-role">CTO · NovaTech Propulsion</div></div></div>
-      </div>
-      <div class="testi-card">
-        <span class="testi-quote-icon">"</span>
-        <div class="testi-stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
-        <p class="testi-text">We produce large-diameter pressure vessel heads that previously needed 3-week forgings. With the Model X3 we're doing them in 48 hours from CAD to near-net-shape. The ROI was under 14 months.</p>
-        <div class="testi-person"><img class="testi-avatar" src="https://images.unsplash.com/photo-1560250097-0dc405785ca6?w=92&h=92&fit=crop&crop=face" alt="Luca Ferretti"><div><div class="testi-name">Luca Ferretti</div><div class="testi-role">Plant Manager · Meridian Heavy Industries</div></div></div>
-      </div>
-      <div class="testi-card">
-        <span class="testi-quote-icon">"</span>
-        <div class="testi-stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
-        <p class="testi-text">Our offshore prop shaft brackets used to be the longest lead-time item in the build schedule. Lasinfinity eliminated that bottleneck entirely. Surface quality straight off the machine is genuinely impressive.</p>
-        <div class="testi-person"><img class="testi-avatar" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=92&h=92&fit=crop&crop=face" alt="Sarah Chen"><div><div class="testi-name">Sarah Chen</div><div class="testi-role">Director R&amp;D · Pacific Maritime Engineering</div></div></div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ═══ FAQ ════════════════════════════════════════════════ -->
-<section id="faq">
-  <div class="section-tag reveal" style="text-align:center;justify-content:center">Got Questions?</div>
-  <h2 class="section-title reveal" style="text-align:center;margin:16px auto 0">Frequently Asked<br><span style="color:var(--orange)">Questions.</span></h2>
-
-  <div class="faq-inner">
-
-    <div class="faq-item">
-      <div class="faq-question" onclick="toggleFaq(this)">
-        What materials can the WAAM systems process?
-        <div class="faq-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg></div>
-      </div>
-      <div class="faq-answer"><div class="faq-answer-inner">Our systems support a broad range of metals including titanium alloys (Ti-6Al-4V), stainless steel (316L, 17-4PH), aluminium alloys, Inconel, tool steels and copper. Multi-material switching is available on Model X2 and X3 platforms. Custom alloy qualification programs are also available upon request.</div></div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-question" onclick="toggleFaq(this)">
-        What accuracy and surface finish can I expect?
-        <div class="faq-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg></div>
-      </div>
-      <div class="faq-answer"><div class="faq-answer-inner">Dimensional accuracy is ±0.1 mm as-printed. Layer thickness ranges from 0.8 to 3.0 mm depending on deposition parameters. Near-net-shape parts typically require only light CNC finishing. Our AI-controlled path planning optimises for minimal distortion on complex geometries.</div></div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-question" onclick="toggleFaq(this)">
-        How does build speed compare to traditional manufacturing?
-        <div class="faq-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg></div>
-      </div>
-      <div class="faq-answer"><div class="faq-answer-inner">Deposition rates reach up to 10 kg/hr depending on material and geometry. For large structural parts, WAAM can be 60–90% faster than traditional subtractive routes and eliminates the need for expensive forgings or castings. Lead times for complex titanium components drop from months to days.</div></div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-question" onclick="toggleFaq(this)">
-        What certifications do the systems carry?
-        <div class="faq-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg></div>
-      </div>
-      <div class="faq-answer"><div class="faq-answer-inner">All Lasinfinity systems are CE certified and manufactured to ISO 9001:2015 standards. Parts produced have been qualified to AS9100 (aerospace), NADCAP, DNV-GL (marine & energy), and ASME standards. We provide full material traceability reports and NDT documentation with every production run.</div></div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-question" onclick="toggleFaq(this)">
-        What is included in the installation and support package?
-        <div class="faq-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg></div>
-      </div>
-      <div class="faq-answer"><div class="faq-answer-inner">Every system ships with on-site installation, commissioning and a 5-day operator training programme. The standard package includes 12-month parts and labour warranty, remote monitoring access, and quarterly preventive maintenance visits. Extended service contracts and on-site resident engineers are available.</div></div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-question" onclick="toggleFaq(this)">
-        Can the system integrate with existing CNC or ERP infrastructure?
-        <div class="faq-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg></div>
-      </div>
-      <div class="faq-answer"><div class="faq-answer-inner">Yes. Our control software exposes a full REST API and supports OPC-UA, MQTT and MTConnect protocols for Industry 4.0 integration. Native connectors are available for SAP, Oracle Manufacturing and Siemens Opcenter. CAD import supports STEP, IGES, STL and 3MF formats.</div></div>
-    </div>
-
-  </div>
-</section>
+<!-- TESTIMONIALS + FAQ removed — to be replaced with real client details and Q&A -->
 
 <!-- ═══ BLOGS ══════════════════════════════════════════════ -->
 <section id="blogs">
@@ -2686,9 +2629,9 @@
         <div class="form-select-wrap">
           <select class="form-input form-select" required>
             <option value="" disabled selected>Choose a system…</option>
-            <option value="x1">Model X1 — Industrial WAAM System</option>
-            <option value="x2">Model X2 — Advanced WAAM System</option>
-            <option value="x3">Model X3 — Large Scale WAAM System</option>
+            <option value="fusionx">FusionX — Industrial LPBF System (£19,999)</option>
+            <option value="wirex">WireX — Desktop DED Metal 3D Printer (£19,999)</option>
+            <option value="lasex">LaseX — Industrial Fiber Laser Source (£3,999)</option>
           </select>
           <svg class="select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
         </div>
