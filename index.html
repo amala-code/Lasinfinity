@@ -600,53 +600,13 @@
   /* ─── HERO RIGHT — dynamic wrapper ───────────── */
   .hero-right {
     position: relative;
-    display: flex; align-items: center; justify-content: center;
-  }
-
-  .hero-visual {
-    position: relative;
-    width: 100%;
-    animation: metricsFloat 6s ease-in-out infinite;
+    animation: metricsFloat 7s 2.2s ease-in-out infinite;
   }
 
   @keyframes metricsFloat {
     0%, 100% { transform: translateY(0px); }
-    50%       { transform: translateY(-12px); }
+    50%       { transform: translateY(-9px); }
   }
-
-  .hero-machine-img {
-    width: 100%;
-    max-height: 480px;
-    object-fit: contain;
-    object-position: center;
-    filter: drop-shadow(0 20px 60px rgba(255,106,0,0.25));
-    opacity: 0;
-    animation: fadeUp .8s 1s forwards;
-  }
-
-  .hero-vis-tag {
-    position: absolute;
-    background: rgba(5,5,5,0.88);
-    border: 1px solid rgba(255,106,0,0.5);
-    backdrop-filter: blur(10px);
-    padding: 8px 14px;
-    clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
-    box-shadow: 0 0 16px rgba(255,106,0,0.15);
-    opacity: 0; animation: fadeUp .6s forwards;
-  }
-  .ft-label {
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 8px; letter-spacing: .2em; color: var(--orange);
-    text-transform: uppercase; display: block; margin-bottom: 2px;
-  }
-  .ft-val {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 16px; font-weight: 800; color: var(--white);
-    letter-spacing: .04em;
-  }
-  .hero-vis-tag-1 { top: 12%; left: -8%; animation-delay: 1.2s; }
-  .hero-vis-tag-2 { bottom: 22%; right: -4%; animation-delay: 1.5s; }
-  .hero-vis-tag-3 { bottom: 6%;  left: 10%; animation-delay: 1.8s; }
 
   .hero-right::before {
     content: ''; position: absolute; inset: -48px;
@@ -2214,6 +2174,10 @@
           </div>
         </div>
       </div> -->
+
+    
+    </div>
+  </div>
 
   <div class="hero-scroll">
     <span>Scroll</span>
